@@ -3,134 +3,191 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MemoBook — Personal 3D Album, File &amp; Link Vault</title>
+  <title>MemoBook — Play Books Style 3D Album, File &amp; Link Library</title>
+  <meta name="theme-color" content="#1a73e8" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg-cream: #f6f2eb;
-      --bg-card: #fffdf9;
-      --ink-dark: #1f1b18;
-      --ink-muted: #6c6258;
-      --walnut: #5c3d2e;
-      --gold: #c89b3c;
-      --border-soft: #e6dfd3;
-    }
-
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: radial-gradient(circle at top left, #fbf8f3 0%, #f3ede2 55%, #eae1d2 100%);
-      color: var(--ink-dark);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f8f9fa;
+      color: #202124;
       min-height: 100vh;
     }
-    .font-serif-display {
-      font-family: 'Playfair Display', Georgia, serif;
+    .font-book {
+      font-family: 'Lora', Georgia, serif;
     }
 
     /* Subtle scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #cfc5b4; border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #b5a894; }
+    ::-webkit-scrollbar-thumb { background: #dadce0; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #bdc1c6; }
 
-    /* Album Cover Cards on Shelf */
-    .album-cover-card {
+    /* Google Play Books Shelf Cover Cards */
+    .play-book-card {
       position: relative;
-      border-radius: 4px 14px 14px 4px;
+      border-radius: 4px 10px 10px 4px;
+      overflow: hidden;
       box-shadow:
-        inset 12px 0 18px -10px rgba(0, 0, 0, 0.45),
-        inset -2px 0 2px rgba(255, 255, 255, 0.16),
-        6px 10px 22px -6px rgba(31, 27, 24, 0.28);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        0 2px 6px rgba(60, 64, 67, 0.14),
+        0 8px 20px -6px rgba(60, 64, 67, 0.22);
+      transition: transform 0.28s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.28s ease;
     }
-    .album-cover-card::before {
+    .play-book-card::before {
+      /* Authentic subtle spine crease */
       content: '';
       position: absolute;
-      left: 10px;
+      left: 0;
       top: 0;
       bottom: 0;
-      width: 2px;
-      background: rgba(0, 0, 0, 0.22);
-      box-shadow: 1px 0 0 rgba(255, 255, 255, 0.12);
-      pointer-events: none;
-    }
-    .album-cover-card::after {
-      content: '';
-      position: absolute;
-      right: -5px;
-      top: 5px;
-      bottom: 5px;
-      width: 6px;
-      background: repeating-linear-gradient(
-        to bottom,
-        #f7f3ea 0px,
-        #f7f3ea 1px,
-        #dfd6c5 2px
+      width: 14px;
+      background: linear-gradient(
+        to right,
+        rgba(0,0,0,0.28) 0%,
+        rgba(255,255,255,0.22) 18%,
+        rgba(0,0,0,0.14) 38%,
+        transparent 100%
       );
-      border-radius: 0 3px 3px 0;
-      box-shadow: 2px 2px 6px rgba(0,0,0,0.12);
+      z-index: 4;
       pointer-events: none;
     }
-    .album-cover-card:hover {
-      transform: translateY(-6px) rotate(-0.8deg);
+    .play-book-card:hover {
+      transform: translateY(-6px);
       box-shadow:
-        inset 12px 0 18px -10px rgba(0, 0, 0, 0.45),
-        10px 18px 28px -8px rgba(31, 27, 24, 0.34);
-    }
-
-    /* Wood shelf strip */
-    .wood-shelf-bar {
-      height: 12px;
-      background: linear-gradient(180deg, #9c7455 0%, #734f36 55%, #4d3322 100%);
-      border-radius: 4px;
-      box-shadow: 0 8px 16px -4px rgba(45, 28, 16, 0.35);
+        0 6px 14px rgba(60, 64, 67, 0.18),
+        0 16px 32px -8px rgba(60, 64, 67, 0.28);
     }
 
     /* Cover Color Themes */
-    .theme-leather { background: linear-gradient(145deg, #6e3c24 0%, #4a2515 100%); color: #f6e7c8; }
-    .theme-navy    { background: linear-gradient(145deg, #253b59 0%, #15243a 100%); color: #f0e6d2; }
-    .theme-sage    { background: linear-gradient(145deg, #4b6957 0%, #31483b 100%); color: #f5efe3; }
-    .theme-burgundy{ background: linear-gradient(145deg, #74293b 0%, #4c1724 100%); color: #f8e9d6; }
-    .theme-charcoal{ background: linear-gradient(145deg, #3a3936 0%, #201f1d 100%); color: #f2e4c4; }
+    .theme-ocean    { background: linear-gradient(155deg, #1a73e8 0%, #0d47a1 100%); color: #ffffff; }
+    .theme-leather  { background: linear-gradient(155deg, #7a4427 0%, #422010 100%); color: #f9ebd2; }
+    .theme-emerald  { background: linear-gradient(155deg, #1e8e3e 0%, #0f5223 100%); color: #f2fbf4; }
+    .theme-berry    { background: linear-gradient(155deg, #a50e4f 0%, #5c062a 100%); color: #fdeef4; }
+    .theme-graphite { background: linear-gradient(155deg, #3c4043 0%, #202124 100%); color: #f1f3f4; }
 
-    /* =========================================
-       3D FLIP-BOOK STAGE
-       ========================================= */
-    .book-stage {
-      perspective: 2400px;
+    /* =====================================================
+       GOOGLE PLAY BOOKS FULL-SCREEN 3D READER
+       ===================================================== */
+    .reader-overlay {
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+    /* Reading Environment Themes */
+    .reader-env-light {
+      background: #e8eaed;
+      color: #202124;
+      --page-bg: linear-gradient(180deg, #ffffff 0%, #fcfcfa 100%);
+      --page-text: #202124;
+      --page-muted: #5f6368;
+      --page-border: rgba(60, 64, 67, 0.12);
+      --spine-shadow: rgba(0, 0, 0, 0.18);
+      --chrome-bg: rgba(255, 255, 255, 0.94);
+      --chrome-text: #202124;
+      --chrome-border: rgba(60, 64, 67, 0.12);
+    }
+    .reader-env-sepia {
+      background: #e2d3b5;
+      color: #3d2f22;
+      --page-bg: linear-gradient(180deg, #f8efe0 0%, #f2e4ca 100%);
+      --page-text: #3b2d1f;
+      --page-muted: #78644f;
+      --page-border: rgba(110, 82, 50, 0.18);
+      --spine-shadow: rgba(65, 42, 20, 0.22);
+      --chrome-bg: rgba(246, 236, 217, 0.95);
+      --chrome-text: #3b2d1f;
+      --chrome-border: rgba(110, 82, 50, 0.16);
+    }
+    .reader-env-dark {
+      background: #0d0e10;
+      color: #e8eaed;
+      --page-bg: linear-gradient(180deg, #1b1c1f 0%, #151619 100%);
+      --page-text: #e8eaed;
+      --page-muted: #9aa0a6;
+      --page-border: rgba(255, 255, 255, 0.08);
+      --spine-shadow: rgba(0, 0, 0, 0.65);
+      --chrome-bg: rgba(26, 27, 30, 0.94);
+      --chrome-text: #e8eaed;
+      --chrome-border: rgba(255, 255, 255, 0.1);
+    }
+
+    .reader-chrome {
+      background: var(--chrome-bg);
+      color: var(--chrome-text);
+      border-color: var(--chrome-border);
+      backdrop-filter: blur(14px);
+    }
+
+    /* Full-bleed 3D Book Stage */
+    .play-book-stage {
+      perspective: 2800px;
       perspective-origin: 50% 48%;
-    }
-    .book-wrapper {
       position: relative;
-      width: min(92vw, 960px);
-      height: min(68vh, 580px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .play-book-wrapper {
+      position: relative;
+      width: min(94vw, 1280px);
+      height: min(80vh, 760px);
       transform-style: preserve-3d;
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 28px 42px rgba(0, 0, 0, 0.24));
     }
-    /* When cover is closed, shift slightly so the closed cover looks centered */
-    .book-wrapper.state-closed-front {
-      transform: translateX(-25%);
+    .play-book-wrapper.state-closed-front { transform: translateX(-25%); }
+    .play-book-wrapper.state-closed-back  { transform: translateX(25%); }
+
+    /* Single-page mode on small screens or when toggled */
+    .play-book-wrapper.mode-single {
+      width: min(92vw, 660px);
+      transform: translateX(0) !important;
     }
-    .book-wrapper.state-closed-back {
-      transform: translateX(25%);
+    .play-book-wrapper.mode-single .play-leaf {
+      width: 100%;
+      left: 0;
     }
-    @media (max-width: 720px) {
-      .book-wrapper {
+    @media (max-width: 760px) {
+      .play-book-wrapper {
         width: 94vw;
-        height: 54vh;
+        height: 68vh;
       }
-      .book-wrapper.state-closed-front,
-      .book-wrapper.state-closed-back {
+      .play-book-wrapper.state-closed-front,
+      .play-book-wrapper.state-closed-back {
         transform: translateX(0);
       }
     }
 
-    .leaf {
+    /* Realistic stacked paper edge rails */
+    .book-edge-stack {
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      width: 10px;
+      pointer-events: none;
+      opacity: 0.9;
+      border-radius: 2px;
+      background: repeating-linear-gradient(
+        to right,
+        rgba(255,255,255,0.85) 0px,
+        rgba(255,255,255,0.85) 1px,
+        rgba(180,175,165,0.55) 2px
+      );
+      z-index: 0;
+    }
+    .book-edge-left  { left: -7px; box-shadow: -3px 0 8px rgba(0,0,0,0.12); }
+    .book-edge-right { right: -7px; box-shadow: 3px 0 8px rgba(0,0,0,0.12); }
+
+    /* 3D Turning Leaves */
+    .play-leaf {
       position: absolute;
       width: 50%;
       height: 100%;
@@ -138,13 +195,15 @@
       left: 50%;
       transform-origin: left center;
       transform-style: preserve-3d;
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
       cursor: pointer;
+      will-change: transform;
     }
-    .leaf.flipped {
+    .play-leaf.flipped {
       transform: rotateY(-180deg);
     }
-    .leaf-face {
+
+    .play-leaf-face {
       position: absolute;
       inset: 0;
       backface-visibility: hidden;
@@ -152,128 +211,130 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      background: linear-gradient(135deg, #fffdf8 0%, #f8f2e6 100%);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.16);
+      background: var(--page-bg);
+      color: var(--page-text);
+      border: 1px solid var(--page-border);
     }
-    .leaf-front {
-      border-radius: 2px 12px 12px 2px;
-      border: 1px solid rgba(120, 100, 75, 0.18);
+    .play-leaf-front {
+      border-radius: 2px 10px 10px 2px;
     }
-    .leaf-front::before {
-      /* Inner spine shadow */
+    .play-leaf-front::before {
+      /* Authentic Play Books curved spine shadow */
       content: '';
       position: absolute;
       top: 0;
       bottom: 0;
       left: 0;
-      width: 28px;
-      background: linear-gradient(to right, rgba(40, 28, 18, 0.22), rgba(40, 28, 18, 0.05) 55%, transparent);
+      width: 44px;
+      background: linear-gradient(
+        to right,
+        var(--spine-shadow) 0%,
+        rgba(0,0,0,0.06) 40%,
+        transparent 100%
+      );
       pointer-events: none;
-      z-index: 4;
+      z-index: 5;
     }
-    .leaf-back {
+    .play-leaf-back {
       transform: rotateY(180deg);
-      border-radius: 12px 2px 2px 12px;
-      border: 1px solid rgba(120, 100, 75, 0.18);
+      border-radius: 10px 2px 2px 10px;
     }
-    .leaf-back::before {
-      /* Inner spine shadow on left page */
+    .play-leaf-back::before {
       content: '';
       position: absolute;
       top: 0;
       bottom: 0;
       right: 0;
-      width: 28px;
-      background: linear-gradient(to left, rgba(40, 28, 18, 0.22), rgba(40, 28, 18, 0.05) 55%, transparent);
+      width: 44px;
+      background: linear-gradient(
+        to left,
+        var(--spine-shadow) 0%,
+        rgba(0,0,0,0.06) 40%,
+        transparent 100%
+      );
       pointer-events: none;
-      z-index: 4;
-    }
-    .leaf-cover-front {
-      border-radius: 3px 14px 14px 3px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow:
-        inset 16px 0 24px -10px rgba(0, 0, 0, 0.5),
-        12px 18px 38px rgba(0, 0, 0, 0.38);
-    }
-    .leaf-cover-front::before {
-      width: 14px;
-      background: linear-gradient(to right, rgba(0,0,0,0.45), transparent);
-    }
-    .leaf-cover-back {
-      border-radius: 14px 3px 3px 14px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .gold-frame {
-      border: 1.5px solid rgba(216, 180, 106, 0.55);
-      box-shadow: inset 0 0 0 4px transparent, inset 0 0 0 5px rgba(216, 180, 106, 0.24);
-    }
-
-    /* Polaroid photo feel inside album */
-    .photo-frame {
-      background: #ffffff;
-      padding: 10px 10px 14px 10px;
-      border-radius: 4px;
-      box-shadow: 0 6px 18px rgba(45, 34, 22, 0.16);
-      border: 1px solid rgba(0, 0, 0, 0.06);
-    }
-
-    /* Paper corner hint */
-    .page-turn-hint {
-      position: absolute;
-      bottom: 10px;
-      font-size: 11px;
-      color: #8b7e6f;
-      letter-spacing: 0.02em;
       z-index: 5;
-      pointer-events: none;
+    }
+    .play-cover-front {
+      border-radius: 3px 12px 12px 3px;
+      box-shadow: inset 18px 0 26px -10px rgba(0,0,0,0.48);
+    }
+    .play-cover-back {
+      border-radius: 12px 3px 3px 12px;
     }
 
-    /* Drag & drop overlay */
+    /* Full-bleed edge arrows like Play Books */
+    .reader-side-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 76px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.14);
+      color: var(--chrome-text);
+      transition: background 0.2s, opacity 0.2s, transform 0.2s;
+      z-index: 40;
+    }
+    .reader-side-btn:hover:not(:disabled) {
+      background: rgba(0, 0, 0, 0.28);
+      transform: translateY(-50%) scale(1.04);
+    }
+    .reader-side-btn:disabled { opacity: 0.18; cursor: default; }
+
+    /* Drag & drop highlight */
     .drop-active {
-      outline: 3px dashed #c89b3c;
-      outline-offset: -12px;
-      background: rgba(200, 155, 60, 0.08);
+      outline: 3px dashed #1a73e8;
+      outline-offset: -10px;
+      background: rgba(26, 115, 232, 0.05);
     }
   </style>
-  <meta name="theme-color" content="#4a2515" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
 </head>
 <body class="antialiased">
   <div id="app" class="min-h-screen flex flex-col">
 
-    <!-- Top Navigation Bar -->
-    <header class="sticky top-0 z-30 backdrop-blur-md bg-[#fbf8f3]/90 border-b border-[#e6dfd3]">
+    <!-- Clean Google Play Books Style Top App Bar -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#e8eaed]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         <!-- Brand -->
-        <button id="brandBtn" class="flex items-center gap-2.5 text-left group shrink-0">
-          <div class="w-9 h-9 rounded-lg bg-[#4a2515] text-[#f5e3be] flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+        <button id="brandBtn" class="flex items-center gap-2.5 shrink-0 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#1a73e8] to-[#0d47a1] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
             <i data-lucide="book-open" class="w-5 h-5"></i>
           </div>
-          <div class="leading-tight">
-            <div class="font-serif-display font-bold text-lg text-[#1f1b18]">MemoBook</div>
-            <div class="text-[11px] text-[#7a6d60] hidden sm:block">3D Album, File &amp; Link Vault</div>
+          <div class="leading-tight text-left">
+            <div class="font-bold text-lg tracking-tight text-[#202124]">MemoBook</div>
+            <div class="text-[11px] text-[#5f6368] hidden sm:block">Play Library • 3D Reader</div>
           </div>
         </button>
 
-        <!-- Search Bar -->
-        <div class="flex-1 max-w-md relative hidden md:block">
-          <i data-lucide="search" class="w-4 h-4 text-[#8c7e70] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <!-- Search Pill -->
+        <div class="flex-1 max-w-lg relative hidden md:block">
+          <i data-lucide="search" class="w-4 h-4 text-[#5f6368] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
           <input
             id="searchInput"
             type="text"
-            placeholder="Search albums, photos, documents, links, notes..."
-            class="w-full pl-9 pr-4 py-2 text-sm rounded-full bg-white border border-[#e3dbcd] focus:outline-none focus:border-[#c89b3c] focus:ring-2 focus:ring-[#c89b3c]/20 transition"
+            placeholder="Search your albums, files, links &amp; notes"
+            class="w-full pl-10 pr-4 py-2 text-sm rounded-full bg-[#f1f3f4] border border-transparent focus:bg-white focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/15 focus:outline-none transition"
           />
         </div>
 
         <!-- Actions -->
         <div class="flex items-center gap-2 shrink-0">
           <button
+            id="installAppBtn"
+            title="Install MemoBook as a Desktop App"
+            class="hidden items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold bg-[#e8f0fe] text-[#1967d2] hover:bg-[#d2e3fc] transition"
+          >
+            <i data-lucide="monitor-down" class="w-3.5 h-3.5"></i>
+            <span>Install App</span>
+          </button>
+          <button
             id="exportBtn"
-            title="Download full backup (.json)"
-            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-[#54493f] bg-white border border-[#e3dbcd] hover:bg-[#f6f1e8] transition"
+            title="Backup library (.json)"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-medium text-[#3c4043] hover:bg-[#f1f3f4] transition"
           >
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
             Backup
@@ -281,26 +342,18 @@
           <button
             id="importBtn"
             title="Restore backup (.json)"
-            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-[#54493f] bg-white border border-[#e3dbcd] hover:bg-[#f6f1e8] transition"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-medium text-[#3c4043] hover:bg-[#f1f3f4] transition"
           >
             <i data-lucide="upload" class="w-3.5 h-3.5"></i>
             Restore
           </button>
           <input id="importInput" type="file" accept=".json" class="hidden" />
           <button
-            id="installAppBtn"
-            title="Install MemoBook as a Desktop App"
-            class="hidden items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-[#c89b3c] text-[#1f1610] hover:bg-[#b88b2e] shadow-sm transition"
-          >
-            <i data-lucide="monitor-down" class="w-3.5 h-3.5"></i>
-            <span>Install App</span>
-          </button>
-          <button
-            id="openAddModalBtn" 
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-[#4a2515] text-[#fbf3e4] hover:bg-[#62331f] shadow-sm transition"
+            id="openAddModalBtn"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold bg-[#1a73e8] text-white hover:bg-[#1765cc] shadow-sm transition"
           >
             <i data-lucide="plus" class="w-4 h-4"></i>
-            <span>Add New</span>
+            <span>Upload</span>
           </button>
         </div>
       </div>
@@ -308,302 +361,306 @@
       <!-- Mobile Search -->
       <div class="px-4 pb-3 md:hidden">
         <div class="relative">
-          <i data-lucide="search" class="w-4 h-4 text-[#8c7e70] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <i data-lucide="search" class="w-4 h-4 text-[#5f6368] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
           <input
             id="searchInputMobile"
             type="text"
-            placeholder="Search albums, files, links..."
-            class="w-full pl-9 pr-4 py-1.5 text-sm rounded-full bg-white border border-[#e3dbcd] focus:outline-none focus:border-[#c89b3c]"
+            placeholder="Search library..."
+            class="w-full pl-9 pr-4 py-1.5 text-sm rounded-full bg-[#f1f3f4] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1a73e8]/20"
           />
         </div>
       </div>
     </header>
 
-    <!-- Main Layout -->
+    <!-- Main Library -->
     <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
-      <!-- Category Tabs + Quick Stats -->
+      <!-- Category Tabs + Local Storage Pill -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <nav id="categoryTabs" class="flex items-center gap-1.5 overflow-x-auto pb-1">
           <!-- Rendered by JS -->
         </nav>
 
-        <div id="storageBadge" class="inline-flex items-center gap-1.5 text-xs text-[#6c6258] bg-white/80 border border-[#e6dfd3] px-3 py-1.5 rounded-full self-start sm:self-auto shrink-0">
-          <i data-lucide="hard-drive" class="w-3.5 h-3.5 text-[#8a6a44]"></i>
-          <span id="storageBadgeText">Saved locally in browser</span>
+        <div class="inline-flex items-center gap-1.5 text-xs text-[#5f6368] bg-white border border-[#e8eaed] px-3 py-1.5 rounded-full self-start sm:self-auto shrink-0">
+          <span class="w-2 h-2 rounded-full bg-[#1e8e3e]"></span>
+          <span id="storageBadgeText">Saved on device</span>
         </div>
       </div>
 
-      <!-- Drop Zone Hint Banner -->
-      <div id="dropBanner" class="mb-6 rounded-2xl border border-dashed border-[#d7cbb7] bg-[#fffcf6] px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-[#f3eadb] text-[#7a5230] flex items-center justify-center shrink-0">
-            <i data-lucide="folder-plus" class="w-4 h-4"></i>
+      <!-- Hero Quick Upload Strip -->
+      <div class="mb-8 rounded-2xl bg-gradient-to-r from-[#e8f0fe] via-[#f1f5fe] to-[#fef7e0] border border-[#d2e3fc] px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-white text-[#1a73e8] shadow-sm flex items-center justify-center shrink-0">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
           </div>
-          <div class="text-sm">
-            <span class="font-semibold text-[#2d241d]">Drag &amp; drop photos or files anywhere</span>
-            <span class="text-[#6c6258]"> — Photos automatically go into your Book Album, PDFs &amp; docs into Documents.</span>
+          <div>
+            <h2 class="text-sm sm:text-base font-semibold text-[#202124]">Click any book to read in Full-Screen 3D</h2>
+            <p class="text-xs text-[#5f6368]">Drag &amp; drop photos or PDFs anywhere — photos open as a flip-book, links open in a new tab.</p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <button id="quickAddPhotoBtn" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-[#f3eadb] hover:bg-[#e8dac2] text-[#4a2e19] transition">
-            + Upload Photos
+          <button id="quickAddPhotoBtn" class="text-xs font-semibold px-3.5 py-2 rounded-full bg-white text-[#1967d2] border border-[#d2e3fc] hover:bg-[#e8f0fe] transition">
+            + Add Photos
           </button>
-          <button id="quickAddLinkBtn" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-white border border-[#e2d8c8] hover:bg-[#f6f1e8] text-[#4a3e33] transition">
-            + Save Link
+          <button id="quickAddLinkBtn" class="text-xs font-semibold px-3.5 py-2 rounded-full bg-white text-[#3c4043] border border-[#dadce0] hover:bg-[#f1f3f4] transition">
+            + Add Link
           </button>
         </div>
       </div>
 
-      <!-- Dynamic Content Grid -->
-      <div id="contentArea" class="space-y-10 pb-12">
+      <!-- Dynamic Shelves -->
+      <div id="contentArea" class="space-y-12 pb-16">
         <!-- Rendered by JS -->
       </div>
     </main>
 
-    <!-- Hidden quick file input -->
     <input id="quickPhotoInput" type="file" accept="image/*" multiple class="hidden" />
   </div>
 
-  <!-- ============================================
-       3D BOOK / ALBUM READER MODAL
-       ============================================ -->
-  <div id="bookModal" class="fixed inset-0 z-50 hidden flex-col bg-[#1d1713]/92 backdrop-blur-md">
-    <!-- Top bar inside book reader -->
-    <div class="px-4 sm:px-6 h-14 flex items-center justify-between text-[#f4ead7] border-b border-white/10 shrink-0">
-      <div class="flex items-center gap-3 min-w-0">
-        <button id="closeBookBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium transition">
-          <i data-lucide="arrow-left" class="w-4 h-4"></i>
-          <span>Library</span>
+  <!-- ========================================================
+       GOOGLE PLAY BOOKS FULL-SCREEN 3D READER
+       ======================================================== -->
+  <div id="bookModal" class="reader-overlay reader-env-light fixed inset-0 z-50 hidden flex-col select-none">
+    <!-- Top Floating Reader Bar -->
+    <div class="reader-chrome h-14 px-3 sm:px-5 border-b flex items-center justify-between gap-2 shrink-0 z-40">
+      <div class="flex items-center gap-2 min-w-0">
+        <button id="closeBookBtn" class="p-2 rounded-full hover:bg-black/10 transition shrink-0" title="Back to Library (Esc)">
+          <i data-lucide="arrow-left" class="w-5 h-5"></i>
         </button>
         <div class="truncate">
-          <div id="bookHeaderTitle" class="font-serif-display font-semibold text-base sm:text-lg truncate">Album Title</div>
+          <div id="bookHeaderTitle" class="font-semibold text-sm sm:text-base truncate">Album Title</div>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button id="addPhotoToBookBtn" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#c89b3c] hover:bg-[#b88b2e] text-[#1f1610] text-xs font-semibold transition">
-          <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
-          Add Photo
+      <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+        <!-- Reading Theme Pills (Play Books style!) -->
+        <div class="hidden sm:flex items-center gap-1 px-1.5 py-1 rounded-full bg-black/5 mr-1">
+          <button data-env="light" title="White Paper" class="env-btn w-6 h-6 rounded-full bg-white border border-gray-300 ring-2 ring-[#1a73e8]"></button>
+          <button data-env="sepia" title="Warm Sepia" class="env-btn w-6 h-6 rounded-full bg-[#f4e6cc] border border-[#c9b28d]"></button>
+          <button data-env="dark" title="Night Mode" class="env-btn w-6 h-6 rounded-full bg-[#1f2023] border border-gray-600"></button>
+        </div>
+
+        <button id="addPhotoToBookBtn" title="Add photo to this book" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full hover:bg-black/10 text-xs font-semibold transition">
+          <i data-lucide="image-plus" class="w-4 h-4"></i>
+          <span>Add</span>
         </button>
-        <button id="autoPlayBtn" title="Auto-flip slideshow" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs transition">
-          <i data-lucide="play" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">Play</span>
+        <button id="autoPlayBtn" title="Auto-flip slideshow" class="p-2 rounded-full hover:bg-black/10 transition">
+          <i data-lucide="play" class="w-4 h-4"></i>
         </button>
-        <button id="soundToggleBtn" title="Toggle page flip sound" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs transition">
-          <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+        <button id="soundToggleBtn" title="Page-turn sound" class="p-2 rounded-full hover:bg-black/10 transition">
+          <i data-lucide="volume-2" class="w-4 h-4"></i>
+        </button>
+        <button id="fullscreenBtn" title="Toggle Full Screen" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#1a73e8] text-white hover:bg-[#1765cc] text-xs font-semibold transition ml-1">
+          <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Full Screen</span>
         </button>
       </div>
     </div>
 
-    <!-- 3D Book Viewport -->
-    <div class="flex-1 flex items-center justify-center overflow-hidden p-3 sm:p-6 book-stage">
-      <div id="bookWrapper" class="book-wrapper state-closed-front">
-        <!-- Leaves injected dynamically by JS -->
+    <!-- Center Full-Bleed Book Stage -->
+    <div class="flex-1 overflow-hidden play-book-stage px-2 sm:px-14 py-3 sm:py-5">
+      <button id="sidePrevBtn" class="reader-side-btn left-2 sm:left-4 hidden sm:flex" title="Previous Page">
+        <i data-lucide="chevron-left" class="w-7 h-7"></i>
+      </button>
+
+      <div id="bookWrapper" class="play-book-wrapper state-closed-front">
+        <div class="book-edge-stack book-edge-left"></div>
+        <div class="book-edge-stack book-edge-right"></div>
+        <div id="bookLeavesLayer" class="relative w-full h-full" style="transform-style: preserve-3d;">
+          <!-- Leaves rendered dynamically -->
+        </div>
       </div>
+
+      <button id="sideNextBtn" class="reader-side-btn right-2 sm:right-4 hidden sm:flex" title="Next Page">
+        <i data-lucide="chevron-right" class="w-7 h-7"></i>
+      </button>
     </div>
 
-    <!-- Bottom Flip Controls -->
-    <div class="px-4 sm:px-6 h-16 border-t border-white/10 flex items-center justify-center gap-3 sm:gap-5 text-[#f4ead7] shrink-0">
-      <button id="firstPageBtn" title="First page" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-30 transition">
-        <i data-lucide="chevrons-left" class="w-4 h-4"></i>
-      </button>
-      <button id="prevPageBtn" class="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-30 text-xs sm:text-sm font-medium transition">
-        <i data-lucide="chevron-left" class="w-4 h-4"></i>
-        <span>Prev</span>
+    <!-- Bottom Google Play Books Scrubber Bar -->
+    <div class="reader-chrome h-14 px-4 sm:px-8 border-t flex items-center justify-center gap-3 sm:gap-5 shrink-0 z-40">
+      <button id="prevPageBtn" class="p-1.5 rounded-full hover:bg-black/10 disabled:opacity-25 transition" title="Previous">
+        <i data-lucide="chevron-left" class="w-5 h-5"></i>
       </button>
 
-      <div class="flex items-center gap-3">
-        <span id="pageCounter" class="text-xs sm:text-sm font-medium tabular-nums min-w-[78px] text-center">Cover</span>
-        <input id="pageSlider" type="range" min="0" max="1" value="0" class="w-24 sm:w-44 accent-[#c89b3c] cursor-pointer hidden sm:block" />
+      <div class="flex items-center gap-3 flex-1 max-w-2xl">
+        <span id="pageLabelLeft" class="text-xs font-medium tabular-nums min-w-[78px] opacity-80">Cover</span>
+        <input id="pageSlider" type="range" min="0" max="1" value="0" class="flex-1 accent-[#1a73e8] cursor-pointer h-1.5" />
+        <span id="pagePctRight" class="text-xs font-semibold tabular-nums min-w-[40px] text-right">0%</span>
       </div>
 
-      <button id="nextPageBtn" class="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-[#c89b3c] hover:bg-[#b88b2e] text-[#1f1610] disabled:opacity-30 text-xs sm:text-sm font-semibold transition">
-        <span>Next</span>
-        <i data-lucide="chevron-right" class="w-4 h-4"></i>
-      </button>
-      <button id="lastPageBtn" title="Last page" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-30 transition">
-        <i data-lucide="chevrons-right" class="w-4 h-4"></i>
+      <button id="nextPageBtn" class="p-1.5 rounded-full hover:bg-black/10 disabled:opacity-25 transition" title="Next">
+        <i data-lucide="chevron-right" class="w-5 h-5"></i>
       </button>
     </div>
 
     <input id="bookAddPhotoInput" type="file" accept="image/*" multiple class="hidden" />
   </div>
 
-  <!-- ============================================
+  <!-- ========================================================
        FULLSCREEN PHOTO ZOOM LIGHTBOX
-       ============================================ -->
-  <div id="lightboxModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/92 p-4">
+       ======================================================== -->
+  <div id="lightboxModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/95 p-4">
     <button id="closeLightboxBtn" class="absolute top-4 right-4 p-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white transition">
       <i data-lucide="x" class="w-5 h-5"></i>
     </button>
-    <div class="max-w-5xl w-full flex flex-col items-center gap-3">
-      <img id="lightboxImg" src="" alt="Full view" class="max-h-[80vh] max-w-full rounded-lg shadow-2xl object-contain" />
-      <div class="text-center text-white/90">
-        <div id="lightboxCaption" class="font-serif-display text-lg"></div>
+    <div class="max-w-6xl w-full flex flex-col items-center gap-3">
+      <img id="lightboxImg" src="" alt="Zoom view" class="max-h-[82vh] max-w-full rounded-lg shadow-2xl object-contain" />
+      <div class="text-center text-white">
+        <div id="lightboxCaption" class="font-book text-lg"></div>
         <div id="lightboxDate" class="text-xs text-white/60 mt-0.5"></div>
       </div>
     </div>
   </div>
 
-  <!-- ============================================
+  <!-- ========================================================
        DOCUMENT PREVIEW MODAL
-       ============================================ -->
-  <div id="docPreviewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-    <div class="bg-[#fffdf9] rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-[#e6dfd3] overflow-hidden">
-      <div class="px-5 py-4 border-b border-[#e6dfd3] flex items-center justify-between gap-3">
+       ======================================================== -->
+  <div id="docPreviewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-[#e8eaed] flex items-center justify-between gap-3">
         <div class="min-w-0">
-          <h3 id="docPreviewTitle" class="font-serif-display font-bold text-lg text-[#1f1b18] truncate">Document</h3>
-          <p id="docPreviewMeta" class="text-xs text-[#6c6258]"></p>
+          <h3 id="docPreviewTitle" class="font-semibold text-base text-[#202124] truncate">Document</h3>
+          <p id="docPreviewMeta" class="text-xs text-[#5f6368]"></p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <button id="docDownloadBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#4a2515] text-[#fbf3e4] text-xs font-medium hover:bg-[#62331f] transition">
+          <button id="docDownloadBtn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1a73e8] text-white text-xs font-semibold hover:bg-[#1765cc] transition">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
             Download
           </button>
-          <button id="closeDocPreviewBtn" class="p-1.5 rounded-lg hover:bg-[#f0e9dc] text-[#54493f] transition">
+          <button id="closeDocPreviewBtn" class="p-1.5 rounded-full hover:bg-[#f1f3f4] text-[#5f6368] transition">
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
       </div>
-      <div id="docPreviewBody" class="p-5 overflow-auto flex-1 bg-[#f9f6f0]">
-        <!-- Preview content -->
-      </div>
+      <div id="docPreviewBody" class="p-5 overflow-auto flex-1 bg-[#f8f9fa]"></div>
     </div>
   </div>
 
-  <!-- ============================================
-       UNIFIED ADD NEW MODAL
-       ============================================ -->
-  <div id="addModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-    <div class="bg-[#fffdf9] rounded-2xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl border border-[#e6dfd3] overflow-hidden">
-      <div class="px-5 py-4 border-b border-[#e6dfd3] flex items-center justify-between">
-        <h3 class="font-serif-display font-bold text-xl text-[#1f1b18]">Add to MemoBook</h3>
-        <button id="closeAddModalBtn" class="p-1.5 rounded-lg hover:bg-[#f0e9dc] text-[#54493f] transition">
+  <!-- ========================================================
+       UNIFIED ADD / UPLOAD MODAL
+       ======================================================== -->
+  <div id="addModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-[#e8eaed] flex items-center justify-between">
+        <h3 class="font-bold text-lg text-[#202124]">Add to MemoBook</h3>
+        <button id="closeAddModalBtn" class="p-1.5 rounded-full hover:bg-[#f1f3f4] text-[#5f6368] transition">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <!-- Modal Type Switcher -->
-      <div class="px-5 pt-4 flex gap-1.5 border-b border-[#e6dfd3] overflow-x-auto">
-        <button data-add-tab="album" class="add-tab-btn px-3 py-2 text-xs font-semibold border-b-2 border-[#4a2515] text-[#4a2515] whitespace-nowrap">Photo Album</button>
-        <button data-add-tab="photos" class="add-tab-btn px-3 py-2 text-xs font-medium border-b-2 border-transparent text-[#6c6258] whitespace-nowrap">Upload Photos</button>
-        <button data-add-tab="doc" class="add-tab-btn px-3 py-2 text-xs font-medium border-b-2 border-transparent text-[#6c6258] whitespace-nowrap">Document / File</button>
-        <button data-add-tab="link" class="add-tab-btn px-3 py-2 text-xs font-medium border-b-2 border-transparent text-[#6c6258] whitespace-nowrap">Link / Bookmark</button>
-        <button data-add-tab="note" class="add-tab-btn px-3 py-2 text-xs font-medium border-b-2 border-transparent text-[#6c6258] whitespace-nowrap">Note / Diary</button>
+      <div class="px-5 pt-2 flex gap-1 border-b border-[#e8eaed] overflow-x-auto">
+        <button data-add-tab="album" class="add-tab-btn px-3 py-2.5 text-xs font-semibold border-b-2 border-[#1a73e8] text-[#1a73e8] whitespace-nowrap">Photo Album</button>
+        <button data-add-tab="photos" class="add-tab-btn px-3 py-2.5 text-xs font-medium border-b-2 border-transparent text-[#5f6368] whitespace-nowrap">Add Photos</button>
+        <button data-add-tab="doc" class="add-tab-btn px-3 py-2.5 text-xs font-medium border-b-2 border-transparent text-[#5f6368] whitespace-nowrap">Document</button>
+        <button data-add-tab="link" class="add-tab-btn px-3 py-2.5 text-xs font-medium border-b-2 border-transparent text-[#5f6368] whitespace-nowrap">Link</button>
+        <button data-add-tab="note" class="add-tab-btn px-3 py-2.5 text-xs font-medium border-b-2 border-transparent text-[#5f6368] whitespace-nowrap">Note / Diary</button>
       </div>
 
-      <!-- Forms Container -->
       <div class="p-5 overflow-y-auto flex-1">
-        <!-- Create Album Form -->
+        <!-- Create Album -->
         <form id="formAddAlbum" class="add-form space-y-4">
           <div>
-            <label class="block text-xs font-semibold text-[#4a3e33] mb-1">Album / Book Title</label>
-            <input id="albumTitleInput" required type="text" placeholder="e.g., Family Trip 2026" class="w-full px-3 py-2 text-sm rounded-lg border border-[#ded5c5] bg-white focus:outline-none focus:border-[#c89b3c]" />
+            <label class="block text-xs font-semibold text-[#3c4043] mb-1">Book / Album Title</label>
+            <input id="albumTitleInput" required type="text" placeholder="e.g., Trip to Darjeeling" class="w-full px-3.5 py-2 text-sm rounded-xl border border-[#dadce0] focus:outline-none focus:border-[#1a73e8]" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-[#4a3e33] mb-1">Subtitle (optional)</label>
-            <input id="albumSubtitleInput" type="text" placeholder="e.g., Best moments & memories" class="w-full px-3 py-2 text-sm rounded-lg border border-[#ded5c5] bg-white focus:outline-none focus:border-[#c89b3c]" />
+            <label class="block text-xs font-semibold text-[#3c4043] mb-1">Subtitle (optional)</label>
+            <input id="albumSubtitleInput" type="text" placeholder="e.g., Winter 2026 Collection" class="w-full px-3.5 py-2 text-sm rounded-xl border border-[#dadce0] focus:outline-none focus:border-[#1a73e8]" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-[#4a3e33] mb-2">Hardcover Color Theme</label>
+            <label class="block text-xs font-semibold text-[#3c4043] mb-2">Cover Style</label>
             <div class="flex items-center gap-2.5">
-              <button type="button" data-theme="leather" class="theme-pick w-9 h-9 rounded-full theme-leather ring-2 ring-[#c89b3c] ring-offset-2" title="Classic Leather"></button>
-              <button type="button" data-theme="navy" class="theme-pick w-9 h-9 rounded-full theme-navy" title="Midnight Navy"></button>
-              <button type="button" data-theme="sage" class="theme-pick w-9 h-9 rounded-full theme-sage" title="Sage Linen"></button>
-              <button type="button" data-theme="burgundy" class="theme-pick w-9 h-9 rounded-full theme-burgundy" title="Warm Burgundy"></button>
-              <button type="button" data-theme="charcoal" class="theme-pick w-9 h-9 rounded-full theme-charcoal" title="Charcoal Slate"></button>
+              <button type="button" data-theme="ocean" class="theme-pick w-9 h-9 rounded-full theme-ocean ring-2 ring-[#1a73e8] ring-offset-2" title="Play Blue"></button>
+              <button type="button" data-theme="leather" class="theme-pick w-9 h-9 rounded-full theme-leather" title="Classic Leather"></button>
+              <button type="button" data-theme="emerald" class="theme-pick w-9 h-9 rounded-full theme-emerald" title="Emerald"></button>
+              <button type="button" data-theme="berry" class="theme-pick w-9 h-9 rounded-full theme-berry" title="Berry"></button>
+              <button type="button" data-theme="graphite" class="theme-pick w-9 h-9 rounded-full theme-graphite" title="Graphite"></button>
             </div>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-[#4a3e33] mb-1">Initial Photos (optional)</label>
-            <input id="albumPhotosInput" type="file" accept="image/*" multiple class="w-full text-xs text-[#54493f] file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-[#f3eadb] file:text-[#4a2e19] file:font-medium hover:file:bg-[#e8dac2]" />
+            <label class="block text-xs font-semibold text-[#3c4043] mb-1">Select Photos (optional)</label>
+            <input id="albumPhotosInput" type="file" accept="image/*" multiple class="w-full text-xs text-[#5f6368] file:mr-3 file:py-2 file:px-3 file:rounded-full file:border-0 file:bg-[#e8f0fe] file:text-[#1967d2] file:font-semibold hover:file:bg-[#d2e3fc]" />
           </div>
-          <button type="submit" class="w-full py-2.5 rounded-lg bg-[#4a2515] hover:bg-[#62331f] text-[#fbf3e4] text-sm font-semibold transition">Create 3D Photo Album</button>
+          <button type="submit" class="w-full py-2.5 rounded-full bg-[#1a73e8] hover:bg-[#1765cc] text-white text-sm font-semibold transition">Create Album Book</button>
         </form>
 
-        <!-- Add Photos to Existing Album -->
+        <!-- Add Photos -->
         <form id="formAddPhotos" class="add-form hidden space-y-4">
           <div>
-            <label class="block text-xs font-semibold text-[#4a3e33] mb-1">Select Album</label>
-            <select id="targetAlbumSelect" class="w-full px-3 py-2 text-sm rounded-lg border border-[#ded5c5] bg-white focus:outline-none focus:border-[#c89b3c]"></select>
+            <label class="block text-xs font-semibold text-[#3c4043] mb-1">Choose Album</label>
+            <select id="targetAlbumSelect" class="w-full px-3.5 py-2 text-sm rounded-xl border border-[#dadce0] bg-white focus:outline-none focus:border-[#1a73e8]"></select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-[#4a3e33] mb-1">Choose Photos (multiple allowed)</label>
-            <input id="multiPhotoInput" required type="file" accept="image/*" multiple class="w-full text-xs text-[#54493f] file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-[#f3eadb] file:text-[#4a2e19] file:font-medium hover:file:bg-[#e8dac2]" />
+            <label class="block text-xs font-semibold text-[#3c4043] mb-1">Select Photos</label>
+            <input id="multiPhotoInput" required type="file" accept="image/*" multiple class="w-full text-xs text-[#5f6368] file:mr-3 file:py-2 file:px-3 file:rounded-full file:border-0 file:bg-[#e8f0fe] file:text-[#1967d2] file:font-semibold" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-[#4a3e33] mb-1">Caption (optional — applies to uploaded photos)</label>
-            <input id="photoCaptionInput" type="text" placeholder="e.g., Sunset at the river bank" class="w-full px-3 py-2 text-sm rounded-lg border border-[#ded5c5] bg-white focus:outline-none focus:border-[#c89b3c]" />
+            <label class="block text-xs font-semibold text-[#3c4043] mb-1">Caption (optional)</label>
+            <input id="photoCaptionInput" type="text" placeholder="Short title shown under photo" class="w-full px-3.5 py-2 text-sm rounded-xl border border-[#dadce0] focus:outline-none focus:border-[#1a73e8]" />
           </div>
-          <button type="submit" class="w-full py-2.5 rounded-lg bg-[#4a2515] hover:bg-[#62331f] text-[#fbf3e4] text-sm font-semibold transition">Add Photos to Book</button>
+          <button type="submit" class="w-full py-2.5 rounded-full bg-[#1a73e8] hover:bg-[#1765cc] text-white text-sm font-semibold transition">Add to Album</button>
         </form>
 
-        <!-- Add Document / File -->
+        <!-- Add Document -->
         <form id="formAddDoc" class="add-form hidden space-y-4">
           <div>
-            <label class="block text-xs font-semibold text-[#4a3e33] mb-1">Choose Document or File</label>
-            <input id="docFileInput" required type="file" class="w-full text-xs text-[#54493f] file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-[#f3eadb] file:text-[#4a2e19] file:font-medium hover:file:bg-[#e8dac2]" />
-            <p class="text-[11px] text-[#8c7e70] mt-1">PDF, TXT, CSV, images, DOCX, or any file. PDFs, images &amp; text open directly in preview.</p>
+            <label class="block text-xs font-semibold text-[#3c4043] mb-1">Choose File (PDF, TXT, CSV, Image, etc.)</label>
+            <input id="docFileInput" required type="file" class="w-full text-xs text-[#5f6368] file:mr-3 file:py-2 file:px-3 file:rounded-full file:border-0 file:bg-[#e8f0fe] file:text-[#1967d2] file:font-semibold" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-[#4a3e33] mb-1">Display Title (optional)</label>
-            <input id="docTitleInput" type="text" placeholder="Uses filename if blank" class="w-full px-3 py-2 text-sm rounded-lg border border-[#ded5c5] bg-white focus:outline-none focus:border-[#c89b3c]" />
+            <label class="block text-xs font-semibold text-[#3c4043] mb-1">Title (optional)</label>
+            <input id="docTitleInput" type="text" placeholder="Uses filename if blank" class="w-full px-3.5 py-2 text-sm rounded-xl border border-[#dadce0] focus:outline-none focus:border-[#1a73e8]" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-[#4a3e33] mb-1">Folder / Tag</label>
-            <input id="docTagInput" type="text" placeholder="e.g., Study, Personal, Bills" value="Study" class="w-full px-3 py-2 text-sm rounded-lg border border-[#ded5c5] bg-white focus:outline-none focus:border-[#c89b3c]" />
+            <label class="block text-xs font-semibold text-[#3c4043] mb-1">Category Tag</label>
+            <input id="docTagInput" type="text" value="Study" class="w-full px-3.5 py-2 text-sm rounded-xl border border-[#dadce0] focus:outline-none focus:border-[#1a73e8]" />
           </div>
-          <button type="submit" class="w-full py-2.5 rounded-lg bg-[#4a2515] hover:bg-[#62331f] text-[#fbf3e4] text-sm font-semibold transition">Save Document</button>
+          <button type="submit" class="w-full py-2.5 rounded-full bg-[#1a73e8] hover:bg-[#1765cc] text-white text-sm font-semibold transition">Save File</button>
         </form>
 
-        <!-- Add Link / Bookmark -->
+        <!-- Add Link -->
         <form id="formAddLink" class="add-form hidden space-y-4">
           <div>
-            <label class="block text-xs font-semibold text-[#4a3e33] mb-1">Website URL / Link</label>
-            <input id="linkUrlInput" required type="text" placeholder="https://example.com or youtube.com/..." class="w-full px-3 py-2 text-sm rounded-lg border border-[#ded5c5] bg-white focus:outline-none focus:border-[#c89b3c]" />
+            <label class="block text-xs font-semibold text-[#3c4043] mb-1">URL / Link</label>
+            <input id="linkUrlInput" required type="text" placeholder="https://..." class="w-full px-3.5 py-2 text-sm rounded-xl border border-[#dadce0] focus:outline-none focus:border-[#1a73e8]" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-[#4a3e33] mb-1">Title</label>
-            <input id="linkTitleInput" required type="text" placeholder="e.g., NCERT Physics Chapter 9" class="w-full px-3 py-2 text-sm rounded-lg border border-[#ded5c5] bg-white focus:outline-none focus:border-[#c89b3c]" />
+            <label class="block text-xs font-semibold text-[#3c4043] mb-1">Title</label>
+            <input id="linkTitleInput" required type="text" placeholder="e.g., NCERT Physics" class="w-full px-3.5 py-2 text-sm rounded-xl border border-[#dadce0] focus:outline-none focus:border-[#1a73e8]" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-[#4a3e33] mb-1">Category</label>
-            <input id="linkTagInput" type="text" placeholder="e.g., Study, Video, Tools" value="Study" class="w-full px-3 py-2 text-sm rounded-lg border border-[#ded5c5] bg-white focus:outline-none focus:border-[#c89b3c]" />
+            <label class="block text-xs font-semibold text-[#3c4043] mb-1">Category</label>
+            <input id="linkTagInput" type="text" value="Study" class="w-full px-3.5 py-2 text-sm rounded-xl border border-[#dadce0] focus:outline-none focus:border-[#1a73e8]" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-[#4a3e33] mb-1">Short Note (optional)</label>
-            <input id="linkDescInput" type="text" placeholder="Why you saved this link" class="w-full px-3 py-2 text-sm rounded-lg border border-[#ded5c5] bg-white focus:outline-none focus:border-[#c89b3c]" />
+            <label class="block text-xs font-semibold text-[#3c4043] mb-1">Short Note (optional)</label>
+            <input id="linkDescInput" type="text" placeholder="Quick description" class="w-full px-3.5 py-2 text-sm rounded-xl border border-[#dadce0] focus:outline-none focus:border-[#1a73e8]" />
           </div>
-          <button type="submit" class="w-full py-2.5 rounded-lg bg-[#4a2515] hover:bg-[#62331f] text-[#fbf3e4] text-sm font-semibold transition">Save Link</button>
+          <button type="submit" class="w-full py-2.5 rounded-full bg-[#1a73e8] hover:bg-[#1765cc] text-white text-sm font-semibold transition">Save Link</button>
         </form>
 
-        <!-- Add Note / Diary -->
+        <!-- Add Note -->
         <form id="formAddNote" class="add-form hidden space-y-4">
           <div>
-            <label class="block text-xs font-semibold text-[#4a3e33] mb-1">Note Title</label>
-            <input id="noteTitleInput" required type="text" placeholder="e.g., Mirror Formula Revision" class="w-full px-3 py-2 text-sm rounded-lg border border-[#ded5c5] bg-white focus:outline-none focus:border-[#c89b3c]" />
+            <label class="block text-xs font-semibold text-[#3c4043] mb-1">Title</label>
+            <input id="noteTitleInput" required type="text" placeholder="e.g., Important Formulas" class="w-full px-3.5 py-2 text-sm rounded-xl border border-[#dadce0] focus:outline-none focus:border-[#1a73e8]" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-[#4a3e33] mb-1">Tag</label>
-            <input id="noteTagInput" type="text" placeholder="e.g., Diary, Physics, Ideas" value="Diary" class="w-full px-3 py-2 text-sm rounded-lg border border-[#ded5c5] bg-white focus:outline-none focus:border-[#c89b3c]" />
+            <label class="block text-xs font-semibold text-[#3c4043] mb-1">Tag</label>
+            <input id="noteTagInput" type="text" value="Diary" class="w-full px-3.5 py-2 text-sm rounded-xl border border-[#dadce0] focus:outline-none focus:border-[#1a73e8]" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-[#4a3e33] mb-1">Write Your Note</label>
-            <textarea id="noteBodyInput" required rows="5" placeholder="Write anything here — you can also read all your notes together like a diary book!" class="w-full px-3 py-2 text-sm rounded-lg border border-[#ded5c5] bg-white focus:outline-none focus:border-[#c89b3c]"></textarea>
+            <label class="block text-xs font-semibold text-[#3c4043] mb-1">Content</label>
+            <textarea id="noteBodyInput" required rows="5" placeholder="Write your note..." class="w-full px-3.5 py-2 text-sm rounded-xl border border-[#dadce0] focus:outline-none focus:border-[#1a73e8]"></textarea>
           </div>
-          <button type="submit" class="w-full py-2.5 rounded-lg bg-[#4a2515] hover:bg-[#62331f] text-[#fbf3e4] text-sm font-semibold transition">Save Note</button>
+          <button type="submit" class="w-full py-2.5 rounded-full bg-[#1a73e8] hover:bg-[#1765cc] text-white text-sm font-semibold transition">Save Note</button>
         </form>
       </div>
     </div>
   </div>
 
-  <!-- Toast Container -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
 
   <script>
-    // ====================================================
-    // DEFAULT DEMO DATA (Pre-loaded with generated photos)
-    // ====================================================
     const DEMO_PHOTOS = [
       {
         id: 'p_demo_1',
@@ -639,19 +696,19 @@
       return {
         albums: [
           {
-            id: 'alb_memories',
+            id: 'alb_golden',
             title: 'Golden Memories',
-            subtitle: 'My First 3D Photo Album',
-            theme: 'leather',
-            createdAt: '2026-12-30',
+            subtitle: 'My 3D Photo Album',
+            theme: 'ocean',
+            createdAt: '30 Dec 2026',
             photos: DEMO_PHOTOS.map(p => ({ ...p }))
           },
           {
-            id: 'alb_study_diary',
+            id: 'alb_journal',
             title: 'Study Moments',
-            subtitle: 'Desk, Focus & Inspiration',
-            theme: 'navy',
-            createdAt: '2026-12-29',
+            subtitle: 'Calm Desk & Clear Skies',
+            theme: 'leather',
+            createdAt: '29 Dec 2026',
             photos: [
               { ...DEMO_PHOTOS[1], id: 'p_s1' },
               { ...DEMO_PHOTOS[3], id: 'p_s2' }
@@ -664,20 +721,17 @@
             title: 'Ray Optics Quick Revision.txt',
             fileName: 'Ray_Optics_Quick_Revision.txt',
             mimeType: 'text/plain',
-            size: 642,
+            size: 590,
             tag: 'Study',
-            createdAt: '2026-12-30',
+            createdAt: '30 Dec 2026',
             dataUrl: 'data:text/plain;charset=utf-8,' + encodeURIComponent(
               'CLASS 12th RAY OPTICS — QUICK REVISION\n' +
               '=====================================\n\n' +
-              '1. Relation between f and R:\n   f = R / 2\n\n' +
-              '2. Mirror Formula:\n   1/f = 1/v + 1/u\n\n' +
-              '3. Linear Magnification:\n   m = h_i / h_o = -v / u\n\n' +
-              'Sign Convention Summary:\n' +
-              '- Concave Mirror: f (-), R (-), u (-)\n' +
-              '- Convex Mirror:  f (+), R (+), u (-)\n' +
-              '- m negative => Real & Inverted\n' +
-              '- m positive => Virtual & Erect\n'
+              '1. f = R / 2\n' +
+              '2. Mirror Formula: 1/f = 1/v + 1/u\n' +
+              '3. Magnification:  m = h_i / h_o = -v / u\n\n' +
+              'Concave Mirror: f (-), R (-), u (-)\n' +
+              'Convex Mirror:  f (+), R (+), u (-)\n'
             )
           }
         ],
@@ -687,49 +741,47 @@
             title: 'NCERT Official Textbooks',
             url: 'https://ncert.nic.in/textbook.php',
             tag: 'Study',
-            desc: 'Download free Class 12 Physics, Chemistry & Maths PDFs.',
-            createdAt: '2026-12-30'
+            desc: 'Free Class 12 Physics, Chemistry & Maths books.',
+            createdAt: '30 Dec 2026'
           },
           {
             id: 'lnk_2',
-            title: 'Wikipedia — Curved Mirror Optics',
+            title: 'Wikipedia — Curved Mirror',
             url: 'https://en.wikipedia.org/wiki/Curved_mirror',
             tag: 'Reference',
-            desc: 'Detailed diagrams and formulas for concave & convex mirrors.',
-            createdAt: '2026-12-29'
+            desc: 'Diagrams and formulas for concave & convex mirrors.',
+            createdAt: '29 Dec 2026'
           },
           {
             id: 'lnk_3',
-            title: 'PhET Physics Simulations',
+            title: 'PhET Geometric Optics Lab',
             url: 'https://phet.colorado.edu/en/simulations/geometric-optics',
             tag: 'Interactive',
-            desc: 'Try interactive ray diagrams right in your browser.',
-            createdAt: '2026-12-28'
+            desc: 'Interactive ray diagram simulator.',
+            createdAt: '28 Dec 2026'
           }
         ],
         notes: [
           {
             id: 'note_1',
-            title: 'Welcome to MemoBook',
+            title: 'Welcome to Play Reader',
             tag: 'Diary',
-            body: 'Click any Photo Album to open it like a real 3D hardcover book and flip through its pages using your mouse or Left/Right arrow keys!\n\nYou can also store PDFs/documents, bookmark important web links (clicking opens them straight in a new tab), and write diary notes.',
-            createdAt: '2026-12-30'
+            body: 'Click Full Screen inside any album or diary to enjoy a distraction-free two-page spread just like Google Play Books!\n\nSwitch between White Paper, Warm Sepia, and Night Mode from the top bar.',
+            createdAt: '30 Dec 2026'
           },
           {
             id: 'note_2',
             title: 'Concave vs Convex Mirror Tip',
             tag: 'Physics',
-            body: 'Concave Mirror: Case 1 to 5 always form Real & Inverted images. Only Case 6 (object between F and P) forms a Virtual, Erect, and Enlarged image behind the mirror.\n\nConvex Mirror: Always forms a Virtual, Erect, and Diminished image behind the mirror.',
-            createdAt: '2026-12-29'
+            body: 'Concave Mirror: Cases 1–5 give Real & Inverted images. Only Case 6 (between F and P) gives a Virtual, Erect, and Enlarged image behind the mirror.\n\nConvex Mirror: Always gives a Virtual, Erect, and Diminished image behind the mirror.',
+            createdAt: '29 Dec 2026'
           }
         ]
       };
     }
 
-    // ====================================================
-    // STORAGE (IndexedDB with safe in-memory fallback)
-    // ====================================================
-    const DB_NAME = 'memobook_vault_db_v1';
+    // IndexedDB Storage
+    const DB_NAME = 'memobook_playbooks_v1';
     const STORE_NAME = 'state_store';
     let idbReady = null;
     let state = createInitialState();
@@ -737,47 +789,34 @@
     function openDB() {
       return new Promise((resolve, reject) => {
         try {
-          if (!window.indexedDB) return reject(new Error('IndexedDB unavailable'));
+          if (!window.indexedDB) return reject(new Error('No IDB'));
           const req = window.indexedDB.open(DB_NAME, 1);
           req.onupgradeneeded = (e) => {
             const db = e.target.result;
-            if (!db.objectStoreNames.contains(STORE_NAME)) {
-              db.createObjectStore(STORE_NAME);
-            }
+            if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
           };
           req.onsuccess = (e) => resolve(e.target.result);
-          req.onerror = (e) => reject(e.target.error || new Error('DB error'));
-        } catch (err) {
-          reject(err);
-        }
+          req.onerror = (e) => reject(e.target.error);
+        } catch (err) { reject(err); }
       });
     }
 
     async function loadState() {
       try {
-        const db = await openDB();
-        idbReady = db;
+        idbReady = await openDB();
         return new Promise((resolve) => {
-          const tx = db.transaction(STORE_NAME, 'readonly');
-          const store = tx.objectStore(STORE_NAME);
-          const getReq = store.get('main_state');
-          getReq.onsuccess = () => {
-            if (getReq.result && getReq.result.albums) {
-              state = getReq.result;
-              updateStorageBadge('Saved on this device (IndexedDB)');
-            } else {
-              saveState();
-              updateStorageBadge('Saved on this device (IndexedDB)');
-            }
+          const tx = idbReady.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).get('main_state');
+          req.onsuccess = () => {
+            if (req.result && req.result.albums) state = req.result;
+            else saveState();
+            document.getElementById('storageBadgeText').textContent = 'Saved on this device';
             resolve();
           };
-          getReq.onerror = () => {
-            updateStorageBadge('Session memory (export backup to save)');
-            resolve();
-          };
+          req.onerror = () => resolve();
         });
-      } catch (e) {
-        updateStorageBadge('Session memory (export backup to save)');
+      } catch {
+        document.getElementById('storageBadgeText').textContent = 'Session memory';
       }
     }
 
@@ -786,177 +825,82 @@
         if (!idbReady) return;
         const tx = idbReady.transaction(STORE_NAME, 'readwrite');
         tx.objectStore(STORE_NAME).put(state, 'main_state');
-      } catch (e) {
-        // Fallback silently in restricted preview
-      }
+      } catch {}
     }
 
-    function updateStorageBadge(text) {
-      const el = document.getElementById('storageBadgeText');
-      if (el) el.textContent = text;
-    }
-
-    // ====================================================
-    // UI STATE
-    // ====================================================
-    let activeTab = 'all'; // all | albums | docs | links | notes
+    // App State
+    let activeTab = 'all';
     let searchQuery = '';
-    let selectedCoverTheme = 'leather';
-
-    // Book Reader State
-    let currentBook = null; // { type: 'album'|'notes', id, title, subtitle, theme, pages: [...] }
-    let currentLeafIndex = 0; // 0 = front cover closed, N = back cover closed
+    let selectedCoverTheme = 'ocean';
+    let lastCreatedAlbumId = null;
+    let currentBook = null;
+    let currentLeafIndex = 0;
     let totalLeaves = 0;
     let soundEnabled = true;
     let autoPlayTimer = null;
     let audioCtx = null;
 
-    // ====================================================
-    // WEB AUDIO PAPER PAGE-TURN SOUND
-    // ====================================================
+    // Web Audio Paper Turn Sound
     function playPaperFlipSound() {
       if (!soundEnabled) return;
       try {
-        if (!audioCtx) {
-          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const dur = 0.19;
+        const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * dur, audioCtx.sampleRate);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < ch.length; i++) {
+          const t = i / ch.length;
+          ch[i] = (Math.random() * 2 - 1) * Math.sin(t * Math.PI) * 0.25;
         }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
-        const duration = 0.22;
-        const sampleRate = audioCtx.sampleRate;
-        const buffer = audioCtx.createBuffer(1, sampleRate * duration, sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < data.length; i++) {
-          const t = i / data.length;
-          // Soft swooshing envelope
-          const env = Math.sin(t * Math.PI) * (1 - t * 0.4);
-          data[i] = (Math.random() * 2 - 1) * env * 0.28;
-        }
-        const noise = audioCtx.createBufferSource();
-        noise.buffer = buffer;
-
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
         const filter = audioCtx.createBiquadFilter();
         filter.type = 'bandpass';
-        filter.frequency.setValueAtTime(1100, audioCtx.currentTime);
-        filter.frequency.exponentialRampToValueAtTime(2200, audioCtx.currentTime + 0.14);
-        filter.Q.value = 0.9;
-
+        filter.frequency.setValueAtTime(1000, audioCtx.currentTime);
+        filter.frequency.exponentialRampToValueAtTime(2100, audioCtx.currentTime + 0.12);
         const gain = audioCtx.createGain();
-        gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
-
-        noise.connect(filter);
+        gain.gain.setValueAtTime(0.32, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + dur);
+        src.connect(filter);
         filter.connect(gain);
         gain.connect(audioCtx.destination);
-        noise.start();
-      } catch (e) {
-        // Ignore audio errors if blocked
-      }
+        src.start();
+      } catch {}
     }
 
-    // ====================================================
-    // UTILITIES
-    // ====================================================
-    function uid(prefix) {
-      return prefix + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+    function uid(p) { return p + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7); }
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
     }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+    function formatBytes(b) {
+      if (!b || b < 1024) return (b || 0) + ' B';
+      if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+      return (b / 1048576).toFixed(2) + ' MB';
     }
-
-    function formatBytes(bytes) {
-      if (!bytes || bytes < 1024) return (bytes || 0) + ' B';
-      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
-      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
-    }
-
-    function todayLabel() {
-      return new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-    }
-
+    function todayLabel() { return new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); }
     function normalizeUrl(raw) {
-      const trimmed = (raw || '').trim();
-      if (!trimmed) return '#';
-      if (/^https?:\/\//i.test(trimmed)) return trimmed;
-      return 'https://' + trimmed;
+      const t = (raw || '').trim();
+      if (!t) return '#';
+      return /^https?:\/\//i.test(t) ? t : 'https://' + t;
     }
-
-    function domainFromUrl(url) {
-      try {
-        return new URL(url).hostname.replace(/^www\./, '');
-      } catch {
-        return 'web link';
-      }
-    }
-
-    function showToast(msg, type = 'info') {
-      const box = document.getElementById('toastContainer');
-      const el = document.createElement('div');
-      const bg = type === 'error' ? 'bg-red-700' : 'bg-[#2a211b]';
-      el.className = `${bg} text-[#fbf3e4] text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-xl border border-white/10 transition-all duration-300 opacity-0 translate-y-2 pointer-events-auto`;
-      el.textContent = msg;
-      box.appendChild(el);
-      requestAnimationFrame(() => {
-        el.classList.remove('opacity-0', 'translate-y-2');
-      });
-      setTimeout(() => {
-        el.classList.add('opacity-0', 'translate-y-2');
-        setTimeout(() => el.remove(), 300);
-      }, 2800);
-    }
-
+    function domainFromUrl(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'link'; } }
     function readFileAsDataUrl(file) {
-      return new Promise((resolve, reject) => {
+      return new Promise((res, rej) => {
         const r = new FileReader();
-        r.onload = () => resolve(r.result);
-        r.onerror = () => reject(new Error('Failed to read file'));
+        r.onload = () => res(r.result);
+        r.onerror = () => rej(new Error('read error'));
         r.readAsDataURL(file);
       });
     }
-
-    // ====================================================
-    // RENDERING: CATEGORY TABS & SHELVES
-    // ====================================================
-    function renderTabs() {
-      const tabs = [
-        { id: 'all', label: 'All Shelves', icon: 'layout-grid', count: state.albums.length + state.documents.length + state.links.length + state.notes.length },
-        { id: 'albums', label: 'Photo Albums', icon: 'book-open', count: state.albums.length },
-        { id: 'docs', label: 'Documents & Files', icon: 'file-text', count: state.documents.length },
-        { id: 'links', label: 'Links', icon: 'link', count: state.links.length },
-        { id: 'notes', label: 'Notes & Diary', icon: 'notebook-pen', count: state.notes.length }
-      ];
-      const nav = document.getElementById('categoryTabs');
-      nav.innerHTML = tabs.map(t => {
-        const active = activeTab === t.id;
-        return `
-          <button
-            data-tab="${t.id}"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition ${
-              active
-                ? 'bg-[#4a2515] text-[#fbf3e4] shadow-sm'
-                : 'bg-white text-[#54493f] border border-[#e3dbcd] hover:bg-[#f4eee4]'
-            }"
-          >
-            <i data-lucide="${t.icon}" class="w-3.5 h-3.5"></i>
-            <span>${t.label}</span>
-            <span class="text-[11px] px-1.5 py-0.5 rounded-full ${active ? 'bg-white/20 text-[#fbf3e4]' : 'bg-[#f1eade] text-[#6c6258]'}">${t.count}</span>
-          </button>
-        `;
-      }).join('');
-
-      nav.querySelectorAll('button[data-tab]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeTab = btn.dataset.tab;
-          render();
-        });
-      });
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = `${type === 'error' ? 'bg-[#d93025]' : 'bg-[#202124]'} text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg transition-all duration-300 opacity-0 translate-y-2 pointer-events-auto`;
+      el.textContent = msg;
+      box.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
+      setTimeout(() => { el.classList.add('opacity-0', 'translate-y-2'); setTimeout(() => el.remove(), 300); }, 2600);
     }
 
     function matchesSearch(...fields) {
@@ -965,142 +909,138 @@
       return fields.some(f => String(f || '').toLowerCase().includes(q));
     }
 
+    function renderTabs() {
+      const tabs = [
+        { id: 'all', label: 'Library', icon: 'library', count: state.albums.length + state.documents.length + state.links.length + state.notes.length },
+        { id: 'albums', label: 'Photo Books', icon: 'book-open', count: state.albums.length },
+        { id: 'docs', label: 'Documents', icon: 'file-text', count: state.documents.length },
+        { id: 'links', label: 'Links', icon: 'link', count: state.links.length },
+        { id: 'notes', label: 'Notes & Diary', icon: 'notebook-pen', count: state.notes.length }
+      ];
+      const nav = document.getElementById('categoryTabs');
+      nav.innerHTML = tabs.map(t => {
+        const a = activeTab === t.id;
+        return `
+          <button data-tab="${t.id}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition ${
+            a ? 'bg-[#e8f0fe] text-[#1967d2]' : 'text-[#5f6368] hover:bg-[#f1f3f4]'
+          }">
+            <i data-lucide="${t.icon}" class="w-4 h-4"></i>
+            <span>${t.label}</span>
+            <span class="text-[11px] px-1.5 py-0.5 rounded-full ${a ? 'bg-[#1a73e8]/15 text-[#1967d2]' : 'bg-[#e8eaed] text-[#5f6368]'}">${t.count}</span>
+          </button>
+        `;
+      }).join('');
+      nav.querySelectorAll('button[data-tab]').forEach(b => b.addEventListener('click', () => { activeTab = b.dataset.tab; render(); }));
+    }
+
     function renderAlbumsSection() {
-      const list = state.albums.filter(a =>
-        matchesSearch(a.title, a.subtitle, ...(a.photos || []).map(p => p.caption))
-      );
-      if (activeTab === 'all' && list.length === 0 && searchQuery) return '';
+      const list = state.albums.filter(a => matchesSearch(a.title, a.subtitle, ...(a.photos || []).map(p => p.caption)));
+      if (activeTab === 'all' && !list.length && searchQuery) return '';
 
       const cards = list.map(album => {
-        const themeClass = 'theme-' + (album.theme || 'leather');
-        const coverPhoto = album.photos && album.photos.length > 0 ? album.photos[0].src : null;
+        const themeClass = 'theme-' + (album.theme || 'ocean');
+        const cover = album.photos && album.photos.length ? album.photos[0].src : null;
+        const isNew = album.id === lastCreatedAlbumId;
+        const ringClass = isNew ? 'ring-4 ring-[#1a73e8] ring-offset-2' : '';
+        const newBadge = isNew ? `<span class="absolute top-2.5 left-2.5 z-10 px-2 py-0.5 rounded-full bg-[#1a73e8] text-white text-[10px] font-bold tracking-wide shadow">NEW</span>` : '';
         return `
           <div class="group flex flex-col">
-            <div class="album-cover-card ${themeClass} h-64 p-4 flex flex-col justify-between cursor-pointer open-album-btn" data-id="${album.id}">
-              <div class="gold-frame h-full rounded-[2px_8px_8px_2px] p-3 flex flex-col justify-between">
-                <div class="flex items-start justify-between gap-2">
-                  <span class="text-[10px] uppercase tracking-[0.16em] opacity-80">${album.photos.length} ${album.photos.length === 1 ? 'Photo' : 'Photos'}</span>
-                  <button
-                    class="delete-album-btn opacity-0 group-hover:opacity-100 p-1 rounded bg-black/30 hover:bg-red-600/80 text-white transition"
-                    data-id="${album.id}"
-                    title="Delete album"
-                  >
+            <div class="play-book-card ${themeClass} ${ringClass} aspect-[3/4] flex flex-col cursor-pointer open-album-btn" data-id="${album.id}">
+              ${newBadge}
+              ${cover ? `
+                <div class="h-3/5 w-full relative overflow-hidden">
+                  <img src="${cover}" alt="${escapeHtml(album.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/45 to-transparent"></div>
+                  <button class="delete-album-btn opacity-0 group-hover:opacity-100 absolute top-2.5 right-2.5 p-1.5 rounded-full bg-black/45 hover:bg-red-600 text-white transition" data-id="${album.id}" title="Delete book">
                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                   </button>
                 </div>
-
-                ${coverPhoto ? `
-                  <div class="my-2 h-28 rounded overflow-hidden border border-white/25 shadow-inner bg-black/20">
-                    <img src="${coverPhoto}" alt="${escapeHtml(album.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <div class="flex-1 p-4 flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-book font-bold text-lg leading-snug line-clamp-2">${escapeHtml(album.title)}</h3>
+                    <p class="text-[11px] opacity-80 truncate mt-1">${escapeHtml(album.subtitle || '')}</p>
                   </div>
-                ` : `
-                  <div class="my-2 h-28 rounded border border-dashed border-white/30 flex items-center justify-center opacity-70">
-                    <i data-lucide="image" class="w-7 h-7"></i>
+                  <div class="flex items-center justify-between text-[11px] opacity-85 pt-2 border-t border-white/15">
+                    <span>${album.photos.length} ${album.photos.length === 1 ? 'photo' : 'photos'}</span>
+                    <span class="font-semibold">Read →</span>
                   </div>
-                `}
-
-                <div>
-                  <h3 class="font-serif-display font-bold text-lg leading-tight truncate">${escapeHtml(album.title)}</h3>
-                  <p class="text-[11px] opacity-80 truncate mt-0.5">${escapeHtml(album.subtitle || 'Open to flip pages')}</p>
                 </div>
-              </div>
+              ` : `
+                <div class="h-full p-5 flex flex-col justify-between">
+                  <div class="flex justify-end">
+                    <button class="delete-album-btn opacity-0 group-hover:opacity-100 p-1.5 rounded-full bg-black/30 hover:bg-red-600 text-white transition" data-id="${album.id}">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                  <div class="text-center">
+                    <i data-lucide="image" class="w-9 h-9 mx-auto mb-3 opacity-70"></i>
+                    <h3 class="font-book font-bold text-xl leading-snug">${escapeHtml(album.title)}</h3>
+                    <p class="text-xs opacity-75 mt-1">${escapeHtml(album.subtitle || 'Empty album')}</p>
+                  </div>
+                  <div class="text-center text-[11px] opacity-75">0 photos</div>
+                </div>
+              `}
             </div>
-            <div class="mt-3 flex items-center justify-between px-1">
-              <button class="open-album-btn text-xs font-semibold text-[#4a2515] hover:underline inline-flex items-center gap-1" data-id="${album.id}">
-                <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
-                Open Book
-              </button>
-              <span class="text-[11px] text-[#7a6d60]">${escapeHtml(album.createdAt || '')}</span>
+            <div class="mt-2.5 px-1 flex items-center justify-between">
+              <button class="open-album-btn text-xs font-semibold text-[#1a73e8] hover:underline" data-id="${album.id}">Open Full-Screen</button>
+              <span class="text-[11px] text-[#80868b]">${escapeHtml(album.createdAt || '')}</span>
             </div>
           </div>
         `;
       }).join('');
 
-      const emptyState = list.length === 0 ? `
-        <div class="col-span-full rounded-2xl bg-white/70 border border-dashed border-[#d8cbb7] p-8 text-center">
-          <p class="text-sm text-[#6c6258]">No photo albums found yet. Create your first 3D album!</p>
-        </div>
-      ` : '';
-
       return `
         <section>
           <div class="flex items-center justify-between mb-4">
-            <h2 class="font-serif-display font-bold text-2xl text-[#1f1b18] flex items-center gap-2">
-              <i data-lucide="book-open" class="w-5 h-5 text-[#7a5230]"></i>
-              Photo Albums
+            <h2 class="text-xl font-bold text-[#202124] flex items-center gap-2">
+              Photo Books
+              <span class="text-xs font-normal text-[#5f6368]">Click any cover to read</span>
             </h2>
-            <button data-quick-open="album" class="quick-open-tab text-xs font-semibold text-[#4a2515] hover:underline">+ New Album</button>
+            <button data-quick-open="album" class="quick-open-tab text-xs font-semibold text-[#1a73e8] hover:underline">+ New Book</button>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            ${cards || emptyState}
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
+            ${cards || `<div class="col-span-full bg-white rounded-2xl border border-dashed border-[#dadce0] p-8 text-center text-sm text-[#5f6368]">No photo books yet.</div>`}
           </div>
-          <div class="wood-shelf-bar mt-3"></div>
         </section>
       `;
     }
 
     function renderDocsSection() {
       const list = state.documents.filter(d => matchesSearch(d.title, d.fileName, d.tag));
-      if (activeTab === 'all' && list.length === 0 && searchQuery) return '';
-
+      if (activeTab === 'all' && !list.length && searchQuery) return '';
       const cards = list.map(doc => {
-        const isImg = doc.mimeType && doc.mimeType.startsWith('image/');
         const isPdf = doc.mimeType === 'application/pdf';
-        const iconName = isPdf ? 'file-type' : isImg ? 'image' : 'file-text';
-        const badgeBg = isPdf ? 'bg-red-50 text-red-700 border-red-200' : isImg ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-amber-50 text-amber-800 border-amber-200';
+        const isImg = doc.mimeType && doc.mimeType.startsWith('image/');
+        const color = isPdf ? 'bg-red-50 text-red-600' : isImg ? 'bg-blue-50 text-blue-600' : 'bg-amber-50 text-amber-700';
         return `
-          <div class="group bg-white rounded-2xl border border-[#e6dfd3] p-4 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3">
-            <div class="flex items-start justify-between gap-3">
-              <div class="w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 ${badgeBg}">
-                <i data-lucide="${iconName}" class="w-5 h-5"></i>
+          <div class="bg-white rounded-2xl border border-[#e8eaed] p-4 hover:shadow-md transition flex flex-col justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl ${color} flex items-center justify-center shrink-0">
+                <i data-lucide="${isPdf ? 'file-type' : isImg ? 'image' : 'file-text'}" class="w-5 h-5"></i>
               </div>
               <div class="flex-1 min-w-0">
-                <h3 class="font-semibold text-sm text-[#1f1b18] truncate" title="${escapeHtml(doc.title)}">${escapeHtml(doc.title)}</h3>
-                <div class="flex items-center gap-2 mt-1 flex-wrap">
-                  <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#f3ede2] text-[#5e5144]">${escapeHtml(doc.tag || 'File')}</span>
-                  <span class="text-[11px] text-[#8a7d70]">${formatBytes(doc.size)}</span>
-                </div>
+                <h3 class="font-semibold text-sm text-[#202124] truncate">${escapeHtml(doc.title)}</h3>
+                <div class="text-[11px] text-[#5f6368] mt-0.5">${escapeHtml(doc.tag || 'File')} • ${formatBytes(doc.size)}</div>
               </div>
-              <button class="delete-doc-btn p-1.5 rounded-lg text-[#9c8e80] hover:text-red-600 hover:bg-red-50 transition" data-id="${doc.id}" title="Delete file">
+              <button class="delete-doc-btn p-1.5 rounded-full text-[#80868b] hover:text-red-600 hover:bg-red-50 transition" data-id="${doc.id}">
                 <i data-lucide="trash-2" class="w-4 h-4"></i>
               </button>
             </div>
-
-            <div class="flex items-center gap-2 pt-2 border-t border-[#f2ece1]">
-              <button class="preview-doc-btn flex-1 py-1.5 px-3 rounded-lg bg-[#f6f1e8] hover:bg-[#ebe1d0] text-xs font-semibold text-[#4a2e19] transition inline-flex items-center justify-center gap-1.5" data-id="${doc.id}">
-                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-                Preview
-              </button>
-              <a
-                href="${doc.dataUrl}"
-                download="${escapeHtml(doc.fileName || doc.title)}"
-                class="py-1.5 px-3 rounded-lg bg-white border border-[#e3dbcd] hover:bg-[#f6f1e8] text-xs font-medium text-[#54493f] transition inline-flex items-center gap-1"
-              >
-                <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                Save
-              </a>
+            <div class="flex items-center gap-2 pt-2 border-t border-[#f1f3f4]">
+              <button class="preview-doc-btn flex-1 py-1.5 rounded-full bg-[#f1f3f4] hover:bg-[#e8eaed] text-xs font-semibold text-[#202124] transition" data-id="${doc.id}">Preview</button>
+              <a href="${doc.dataUrl}" download="${escapeHtml(doc.fileName || doc.title)}" class="py-1.5 px-3 rounded-full border border-[#dadce0] hover:bg-[#f8f9fa] text-xs font-medium text-[#3c4043] transition">Save</a>
             </div>
           </div>
         `;
       }).join('');
-
-      const emptyState = list.length === 0 ? `
-        <div class="col-span-full rounded-2xl bg-white/70 border border-dashed border-[#d8cbb7] p-8 text-center">
-          <p class="text-sm text-[#6c6258]">No documents yet. Upload PDFs, study files, or images here.</p>
-        </div>
-      ` : '';
-
       return `
         <section>
           <div class="flex items-center justify-between mb-4">
-            <h2 class="font-serif-display font-bold text-2xl text-[#1f1b18] flex items-center gap-2">
-              <i data-lucide="file-text" class="w-5 h-5 text-[#7a5230]"></i>
-              Documents &amp; Files
-            </h2>
-            <button data-quick-open="doc" class="quick-open-tab text-xs font-semibold text-[#4a2515] hover:underline">+ Upload File</button>
+            <h2 class="text-xl font-bold text-[#202124]">Documents &amp; Files</h2>
+            <button data-quick-open="doc" class="quick-open-tab text-xs font-semibold text-[#1a73e8] hover:underline">+ Upload File</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            ${cards || emptyState}
+            ${cards || `<div class="col-span-full bg-white rounded-2xl border border-dashed border-[#dadce0] p-8 text-center text-sm text-[#5f6368]">No documents uploaded yet.</div>`}
           </div>
         </section>
       `;
@@ -1108,60 +1048,38 @@
 
     function renderLinksSection() {
       const list = state.links.filter(l => matchesSearch(l.title, l.url, l.tag, l.desc));
-      if (activeTab === 'all' && list.length === 0 && searchQuery) return '';
-
-      const cards = list.map(link => {
-        const domain = domainFromUrl(link.url);
-        return `
-          <div class="group bg-white rounded-2xl border border-[#e6dfd3] p-4 shadow-sm hover:shadow-md hover:border-[#c89b3c] transition flex flex-col justify-between gap-3">
-            <div class="flex items-start gap-3">
-              <div class="w-10 h-10 rounded-xl bg-[#f3ede2] text-[#5c3d2e] flex items-center justify-center shrink-0">
-                <i data-lucide="globe" class="w-5 h-5"></i>
-              </div>
-              <div class="flex-1 min-w-0">
-                <a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-sm text-[#1f1b18] hover:text-[#7a4b26] transition block truncate">
-                  ${escapeHtml(link.title)}
-                </a>
-                <div class="text-[11px] text-[#8a7d70] truncate">${escapeHtml(domain)}</div>
-              </div>
-              <button class="delete-link-btn p-1.5 rounded-lg text-[#9c8e80] hover:text-red-600 hover:bg-red-50 transition" data-id="${link.id}" title="Delete link">
-                <i data-lucide="trash-2" class="w-4 h-4"></i>
-              </button>
+      if (activeTab === 'all' && !list.length && searchQuery) return '';
+      const cards = list.map(l => `
+        <div class="bg-white rounded-2xl border border-[#e8eaed] p-4 hover:shadow-md hover:border-[#1a73e8]/50 transition flex flex-col justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-[#e8f0fe] text-[#1967d2] flex items-center justify-center shrink-0">
+              <i data-lucide="globe" class="w-5 h-5"></i>
             </div>
-            ${link.desc ? `<p class="text-xs text-[#645a50] line-clamp-2">${escapeHtml(link.desc)}</p>` : ''}
-            <div class="flex items-center justify-between pt-2 border-t border-[#f2ece1]">
-              <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#f3ede2] text-[#5e5144]">${escapeHtml(link.tag || 'Link')}</span>
-              <a
-                href="${escapeHtml(link.url)}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1 text-xs font-semibold text-[#4a2515] hover:underline"
-              >
-                Open Link
-                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-              </a>
+            <div class="flex-1 min-w-0">
+              <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-sm text-[#202124] hover:text-[#1a73e8] block truncate">${escapeHtml(l.title)}</a>
+              <div class="text-[11px] text-[#5f6368] truncate">${escapeHtml(domainFromUrl(l.url))}</div>
             </div>
+            <button class="delete-link-btn p-1.5 rounded-full text-[#80868b] hover:text-red-600 hover:bg-red-50 transition" data-id="${l.id}">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
           </div>
-        `;
-      }).join('');
-
-      const emptyState = list.length === 0 ? `
-        <div class="col-span-full rounded-2xl bg-white/70 border border-dashed border-[#d8cbb7] p-8 text-center">
-          <p class="text-sm text-[#6c6258]">No links saved yet. Add your favorite websites or study videos.</p>
+          ${l.desc ? `<p class="text-xs text-[#5f6368] line-clamp-2">${escapeHtml(l.desc)}</p>` : ''}
+          <div class="flex items-center justify-between pt-2 border-t border-[#f1f3f4]">
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[#f1f3f4] text-[#3c4043] font-medium">${escapeHtml(l.tag || 'Link')}</span>
+            <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-[#1a73e8] hover:underline">
+              Open <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
         </div>
-      ` : '';
-
+      `).join('');
       return `
         <section>
           <div class="flex items-center justify-between mb-4">
-            <h2 class="font-serif-display font-bold text-2xl text-[#1f1b18] flex items-center gap-2">
-              <i data-lucide="link" class="w-5 h-5 text-[#7a5230]"></i>
-              Saved Links &amp; Bookmarks
-            </h2>
-            <button data-quick-open="link" class="quick-open-tab text-xs font-semibold text-[#4a2515] hover:underline">+ Add Link</button>
+            <h2 class="text-xl font-bold text-[#202124]">Saved Links</h2>
+            <button data-quick-open="link" class="quick-open-tab text-xs font-semibold text-[#1a73e8] hover:underline">+ Save Link</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            ${cards || emptyState}
+            ${cards || `<div class="col-span-full bg-white rounded-2xl border border-dashed border-[#dadce0] p-8 text-center text-sm text-[#5f6368]">No links saved yet.</div>`}
           </div>
         </section>
       `;
@@ -1169,51 +1087,35 @@
 
     function renderNotesSection() {
       const list = state.notes.filter(n => matchesSearch(n.title, n.body, n.tag));
-      if (activeTab === 'all' && list.length === 0 && searchQuery) return '';
-
-      const cards = list.map(note => `
-        <div class="group bg-[#fffcf4] rounded-2xl border border-[#e6dfd3] p-4 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3">
+      if (activeTab === 'all' && !list.length && searchQuery) return '';
+      const cards = list.map(n => `
+        <div class="bg-white rounded-2xl border border-[#e8eaed] p-4 hover:shadow-md transition flex flex-col justify-between gap-3">
           <div>
             <div class="flex items-start justify-between gap-2">
-              <h3 class="font-serif-display font-bold text-base text-[#1f1b18]">${escapeHtml(note.title)}</h3>
-              <button class="delete-note-btn p-1 rounded-lg text-[#9c8e80] hover:text-red-600 hover:bg-red-50 transition shrink-0" data-id="${note.id}" title="Delete note">
+              <h3 class="font-book font-bold text-base text-[#202124]">${escapeHtml(n.title)}</h3>
+              <button class="delete-note-btn p-1 rounded-full text-[#80868b] hover:text-red-600 hover:bg-red-50 transition" data-id="${n.id}">
                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
               </button>
             </div>
-            <p class="text-xs text-[#54493f] mt-2 whitespace-pre-line line-clamp-4 leading-relaxed">${escapeHtml(note.body)}</p>
+            <p class="text-xs text-[#5f6368] mt-2 whitespace-pre-line line-clamp-4 leading-relaxed">${escapeHtml(n.body)}</p>
           </div>
-          <div class="flex items-center justify-between pt-2 border-t border-[#f2ece1]">
-            <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#f3ede2] text-[#5e5144]">${escapeHtml(note.tag || 'Note')}</span>
-            <span class="text-[11px] text-[#8a7d70]">${escapeHtml(note.createdAt || '')}</span>
+          <div class="flex items-center justify-between pt-2 border-t border-[#f1f3f4]">
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[#fef7e0] text-[#b06000] font-medium">${escapeHtml(n.tag || 'Note')}</span>
+            <span class="text-[11px] text-[#80868b]">${escapeHtml(n.createdAt || '')}</span>
           </div>
         </div>
       `).join('');
-
-      const emptyState = list.length === 0 ? `
-        <div class="col-span-full rounded-2xl bg-white/70 border border-dashed border-[#d8cbb7] p-8 text-center">
-          <p class="text-sm text-[#6c6258]">No notes yet. Write a diary entry or study note!</p>
-        </div>
-      ` : '';
-
       return `
         <section>
           <div class="flex items-center justify-between mb-4">
-            <h2 class="font-serif-display font-bold text-2xl text-[#1f1b18] flex items-center gap-2">
-              <i data-lucide="notebook-pen" class="w-5 h-5 text-[#7a5230]"></i>
-              Notes &amp; Diary
-            </h2>
+            <h2 class="text-xl font-bold text-[#202124]">Notes &amp; Diary</h2>
             <div class="flex items-center gap-3">
-              ${state.notes.length > 0 ? `
-                <button id="openNotesBookBtn" class="text-xs font-semibold px-3 py-1 rounded-full bg-[#f3eadb] hover:bg-[#e8dac2] text-[#4a2e19] transition inline-flex items-center gap-1">
-                  <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
-                  Read as Diary Book
-                </button>
-              ` : ''}
-              <button data-quick-open="note" class="quick-open-tab text-xs font-semibold text-[#4a2515] hover:underline">+ New Note</button>
+              ${state.notes.length ? `<button id="openNotesBookBtn" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-[#e8f0fe] text-[#1967d2] hover:bg-[#d2e3fc] transition inline-flex items-center gap-1"><i data-lucide="book-open" class="w-3.5 h-3.5"></i> Read in 3D</button>` : ''}
+              <button data-quick-open="note" class="quick-open-tab text-xs font-semibold text-[#1a73e8] hover:underline">+ New Note</button>
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            ${cards || emptyState}
+            ${cards || `<div class="col-span-full bg-white rounded-2xl border border-dashed border-[#dadce0] p-8 text-center text-sm text-[#5f6368]">No notes yet.</div>`}
           </div>
         </section>
       `;
@@ -1222,223 +1124,151 @@
     function render() {
       renderTabs();
       const area = document.getElementById('contentArea');
-      let html = '';
-      if (activeTab === 'all') {
-        html = renderAlbumsSection() + renderDocsSection() + renderLinksSection() + renderNotesSection();
-      } else if (activeTab === 'albums') {
-        html = renderAlbumsSection();
-      } else if (activeTab === 'docs') {
-        html = renderDocsSection();
-      } else if (activeTab === 'links') {
-        html = renderLinksSection();
-      } else if (activeTab === 'notes') {
-        html = renderNotesSection();
-      }
-      area.innerHTML = html;
+      if (activeTab === 'all') area.innerHTML = renderAlbumsSection() + renderDocsSection() + renderLinksSection() + renderNotesSection();
+      else if (activeTab === 'albums') area.innerHTML = renderAlbumsSection();
+      else if (activeTab === 'docs') area.innerHTML = renderDocsSection();
+      else if (activeTab === 'links') area.innerHTML = renderLinksSection();
+      else area.innerHTML = renderNotesSection();
 
-      // Re-attach dynamic listeners
-      area.querySelectorAll('.open-album-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          if (e.target.closest('.delete-album-btn')) return;
-          openAlbumBook(btn.dataset.id);
-        });
-      });
-
-      area.querySelectorAll('.delete-album-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const id = btn.dataset.id;
-          state.albums = state.albums.filter(a => a.id !== id);
-          saveState();
-          render();
-          showToast('Album removed');
-        });
-      });
-
-      area.querySelectorAll('.delete-doc-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.documents = state.documents.filter(d => d.id !== btn.dataset.id);
-          saveState();
-          render();
-          showToast('Document removed');
-        });
-      });
-
-      area.querySelectorAll('.preview-doc-btn').forEach(btn => {
-        btn.addEventListener('click', () => openDocPreview(btn.dataset.id));
-      });
-
-      area.querySelectorAll('.delete-link-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.links = state.links.filter(l => l.id !== btn.dataset.id);
-          saveState();
-          render();
-          showToast('Link removed');
-        });
-      });
-
-      area.querySelectorAll('.delete-note-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.notes = state.notes.filter(n => n.id !== btn.dataset.id);
-          saveState();
-          render();
-          showToast('Note removed');
-        });
-      });
-
-      area.querySelectorAll('.quick-open-tab').forEach(btn => {
-        btn.addEventListener('click', () => openAddModal(btn.dataset.quickOpen));
-      });
-
-      const notesBookBtn = document.getElementById('openNotesBookBtn');
-      if (notesBookBtn) {
-        notesBookBtn.addEventListener('click', openNotesBook);
-      }
-
+      area.querySelectorAll('.open-album-btn').forEach(b => b.addEventListener('click', (e) => {
+        if (e.target.closest('.delete-album-btn')) return;
+        openAlbumBook(b.dataset.id);
+      }));
+      area.querySelectorAll('.delete-album-btn').forEach(b => b.addEventListener('click', (e) => {
+        e.stopPropagation(); state.albums = state.albums.filter(a => a.id !== b.dataset.id); saveState(); render(); showToast('Book deleted');
+      }));
+      area.querySelectorAll('.delete-doc-btn').forEach(b => b.addEventListener('click', () => {
+        state.documents = state.documents.filter(d => d.id !== b.dataset.id); saveState(); render(); showToast('File deleted');
+      }));
+      area.querySelectorAll('.preview-doc-btn').forEach(b => b.addEventListener('click', () => openDocPreview(b.dataset.id)));
+      area.querySelectorAll('.delete-link-btn').forEach(b => b.addEventListener('click', () => {
+        state.links = state.links.filter(l => l.id !== b.dataset.id); saveState(); render(); showToast('Link deleted');
+      }));
+      area.querySelectorAll('.delete-note-btn').forEach(b => b.addEventListener('click', () => {
+        state.notes = state.notes.filter(n => n.id !== b.dataset.id); saveState(); render(); showToast('Note deleted');
+      }));
+      area.querySelectorAll('.quick-open-tab').forEach(b => b.addEventListener('click', () => openAddModal(b.dataset.quickOpen)));
+      const nb = document.getElementById('openNotesBookBtn');
+      if (nb) nb.addEventListener('click', openNotesBook);
       if (window.lucide) lucide.createIcons();
     }
 
-    // ====================================================
-    // 3D FLIP-BOOK ENGINE
-    // ====================================================
-    function buildBookLeaves(book) {
-      // Pages array holds inner pages (photos or notes).
-      // We pair them into leaves:
-      // Leaf 0: Front = Hardcover Front, Back = Page 0 (first photo/note) or intro
-      // Leaf 1..k: Front = Page i, Back = Page i+1
-      // Last Leaf: Front = last page (or end note), Back = Hardcover Back
+    // =====================================================
+    // FULL-SCREEN 3D PLAY BOOKS ENGINE
+    // =====================================================
+    function buildLeaves(book) {
+      const themeClass = 'theme-' + (book.theme || 'ocean');
       const pages = book.pages;
       const leaves = [];
-      const themeClass = 'theme-' + (book.theme || 'leather');
 
-      const frontCoverHtml = `
-        <div class="leaf-face leaf-front leaf-cover-front ${themeClass} p-6 sm:p-8 flex flex-col justify-between">
-          <div class="gold-frame h-full rounded-[2px_10px_10px_2px] p-5 flex flex-col justify-between text-center">
-            <div class="text-[11px] uppercase tracking-[0.22em] opacity-80">${book.type === 'notes' ? 'Personal Diary' : 'Photo Album'}</div>
-            <div class="my-auto">
-              ${book.coverImage ? `
-                <div class="w-40 sm:w-52 h-28 sm:h-36 mx-auto mb-5 rounded overflow-hidden border-2 border-[#d8b46a]/60 shadow-lg">
-                  <img src="${book.coverImage}" alt="Cover" class="w-full h-full object-cover" />
-                </div>
-              ` : ''}
-              <h2 class="font-serif-display font-bold text-2xl sm:text-4xl leading-tight">${escapeHtml(book.title)}</h2>
-              <p class="text-xs sm:text-sm opacity-85 mt-2 italic">${escapeHtml(book.subtitle || '')}</p>
-            </div>
-            <div class="text-[11px] opacity-75">Click to open book →</div>
+      const frontCover = `
+        <div class="play-leaf-face play-leaf-front play-cover-front ${themeClass} p-6 sm:p-10 justify-between text-center">
+          <div class="text-[11px] uppercase tracking-[0.22em] opacity-80">${book.type === 'notes' ? 'Diary Edition' : 'Photo Book'}</div>
+          <div class="my-auto">
+            ${book.coverImage ? `
+              <div class="w-44 sm:w-64 h-32 sm:h-44 mx-auto mb-6 rounded-lg overflow-hidden shadow-2xl border border-white/25">
+                <img src="${book.coverImage}" alt="Cover" class="w-full h-full object-cover" />
+              </div>
+            ` : ''}
+            <h2 class="font-book font-bold text-3xl sm:text-5xl leading-tight">${escapeHtml(book.title)}</h2>
+            <p class="text-sm opacity-85 mt-3">${escapeHtml(book.subtitle || '')}</p>
           </div>
+          <div class="text-xs opacity-75">Tap page or press → to start reading</div>
         </div>
       `;
 
-      const backCoverHtml = `
-        <div class="leaf-face leaf-back leaf-cover-back ${themeClass} p-6 sm:p-8 flex flex-col justify-between text-center">
-          <div class="gold-frame h-full rounded-[10px_2px_2px_10px] p-5 flex flex-col justify-center items-center">
-            <div class="font-serif-display italic text-xl sm:text-2xl opacity-90">MemoBook</div>
-            <div class="text-xs opacity-70 mt-2">Saved memories &amp; notes</div>
-            <div class="mt-6 text-[11px] opacity-75">← Click to flip back</div>
-          </div>
+      const backCover = `
+        <div class="play-leaf-face play-leaf-back play-cover-back ${themeClass} p-8 justify-center items-center text-center">
+          <div class="font-book italic text-2xl sm:text-3xl opacity-95">MemoBook</div>
+          <div class="text-xs opacity-75 mt-2">The End • ${pages.length} ${book.type === 'notes' ? 'entries' : 'memories'}</div>
         </div>
       `;
 
-      function renderInnerPageHtml(page, pageNum) {
+      function innerPage(page, num) {
         if (!page) {
           return `
-            <div class="h-full flex flex-col items-center justify-center p-6 text-center text-[#96897b]">
-              <i data-lucide="sparkles" class="w-8 h-8 mb-2 opacity-50"></i>
-              <div class="font-serif-display italic text-lg">End of ${book.type === 'notes' ? 'Diary' : 'Album'}</div>
-              <p class="text-xs mt-1">Add more ${book.type === 'notes' ? 'notes' : 'photos'} anytime to keep this book growing.</p>
+            <div class="h-full flex flex-col items-center justify-center p-8 text-center" style="color: var(--page-muted);">
+              <i data-lucide="bookmark" class="w-8 h-8 mb-3 opacity-40"></i>
+              <div class="font-book italic text-xl">End of Book</div>
+              <p class="text-xs mt-1 opacity-80">Add more ${book.type === 'notes' ? 'notes' : 'photos'} anytime.</p>
             </div>
           `;
         }
         if (page.kind === 'photo') {
           return `
-            <div class="h-full flex flex-col justify-between p-4 sm:p-6">
-              <div class="flex-1 flex items-center justify-center min-h-0">
-                <div class="photo-frame w-full h-full flex flex-col justify-between max-h-[380px]">
-                  <div class="flex-1 min-h-0 overflow-hidden bg-[#f2ede4] rounded-sm relative group cursor-zoom-in zoom-photo-trigger" data-src="${page.src}" data-caption="${escapeHtml(page.caption)}" data-date="${escapeHtml(page.date)}">
-                    <img src="${page.src}" alt="${escapeHtml(page.caption)}" class="w-full h-full object-cover transition duration-300 group-hover:scale-[1.03]" />
-                    <span class="opacity-0 group-hover:opacity-100 transition absolute bottom-2 right-2 bg-black/65 text-white text-[10px] px-2 py-1 rounded-full inline-flex items-center gap-1">
-                      Zoom
-                    </span>
-                  </div>
-                  <div class="pt-2.5 text-center">
-                    <div class="font-serif-display font-semibold text-sm sm:text-base text-[#2b241d] truncate">${escapeHtml(page.caption || 'Untitled Memory')}</div>
-                    ${page.date ? `<div class="text-[11px] text-[#8a7d70] mt-0.5">${escapeHtml(page.date)}</div>` : ''}
-                  </div>
+            <div class="h-full flex flex-col justify-between p-4 sm:p-8">
+              <div class="flex-1 min-h-0 flex items-center justify-center">
+                <div class="w-full h-full relative rounded-lg overflow-hidden shadow-md group cursor-zoom-in zoom-photo-trigger" data-src="${page.src}" data-caption="${escapeHtml(page.caption)}" data-date="${escapeHtml(page.date)}" style="border: 1px solid var(--page-border);">
+                  <img src="${page.src}" alt="${escapeHtml(page.caption)}" class="w-full h-full object-contain bg-black/5 transition duration-300 group-hover:scale-[1.02]" />
+                  <span class="opacity-0 group-hover:opacity-100 transition absolute bottom-3 right-3 bg-black/65 text-white text-[11px] px-2.5 py-1 rounded-full">Click to Zoom</span>
                 </div>
               </div>
-              <div class="flex items-center justify-between pt-2 text-[11px] text-[#8c7f70]">
-                <span>${page.note ? escapeHtml(page.note) : ''}</span>
-                <span class="font-medium tabular-nums">Page ${pageNum}</span>
+              <div class="pt-3 flex items-end justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="font-book font-semibold text-base sm:text-lg truncate">${escapeHtml(page.caption || 'Untitled')}</div>
+                  <div class="text-xs truncate" style="color: var(--page-muted);">${escapeHtml(page.note || page.date || '')}</div>
+                </div>
+                <span class="text-[11px] font-medium tabular-nums shrink-0" style="color: var(--page-muted);">${num}</span>
               </div>
             </div>
           `;
         }
-        // Note page
         return `
-          <div class="h-full flex flex-col justify-between p-6 sm:p-8" style="background-image: repeating-linear-gradient(transparent, transparent 27px, rgba(160,140,115,0.16) 28px);">
+          <div class="h-full flex flex-col justify-between p-7 sm:p-12">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-[10px] uppercase tracking-[0.14em] px-2 py-0.5 rounded-full bg-[#efe7d8] text-[#6d4f32] font-semibold">${escapeHtml(page.tag || 'Note')}</span>
-                <span class="text-[11px] text-[#8a7d70]">${escapeHtml(page.date || '')}</span>
+              <div class="flex items-center justify-between mb-5 text-xs" style="color: var(--page-muted);">
+                <span class="uppercase tracking-[0.14em] font-semibold">${escapeHtml(page.tag || 'Diary')}</span>
+                <span>${escapeHtml(page.date || '')}</span>
               </div>
-              <h3 class="font-serif-display font-bold text-xl sm:text-2xl text-[#1f1b18] mb-3">${escapeHtml(page.title)}</h3>
-              <p class="text-sm text-[#3d352e] leading-[28px] whitespace-pre-line">${escapeHtml(page.body)}</p>
+              <h3 class="font-book font-bold text-2xl sm:text-3xl mb-4 leading-snug">${escapeHtml(page.title)}</h3>
+              <p class="font-book text-sm sm:text-base leading-8 whitespace-pre-line">${escapeHtml(page.body)}</p>
             </div>
-            <div class="text-right text-[11px] text-[#8c7f70] font-medium tabular-nums">Page ${pageNum}</div>
+            <div class="text-right text-xs tabular-nums" style="color: var(--page-muted);">${num}</div>
           </div>
         `;
       }
 
-      // Inner content slots: start with a title intro page on the left (back of front cover)
-      const introHtml = `
-        <div class="h-full flex flex-col items-center justify-center p-6 sm:p-10 text-center">
-          <div class="w-12 h-[1px] bg-[#c89b3c] mb-4"></div>
-          <h3 class="font-serif-display font-bold text-2xl sm:text-3xl text-[#2d241d]">${escapeHtml(book.title)}</h3>
-          <p class="text-xs sm:text-sm text-[#6c6258] italic mt-2">${escapeHtml(book.subtitle || '')}</p>
-          <div class="w-12 h-[1px] bg-[#c89b3c] mt-4 mb-5"></div>
-          <p class="text-[11px] text-[#8a7d70]">${pages.length} ${book.type === 'notes' ? 'entries' : 'memories'} inside</p>
+      const titleLeafBack = `
+        <div class="h-full flex flex-col items-center justify-center p-8 text-center">
+          <h3 class="font-book font-bold text-2xl sm:text-4xl">${escapeHtml(book.title)}</h3>
+          <p class="text-sm italic mt-2" style="color: var(--page-muted);">${escapeHtml(book.subtitle || '')}</p>
+          <div class="w-12 h-[1px] bg-current opacity-20 my-6"></div>
+          <p class="text-xs" style="color: var(--page-muted);">${pages.length} ${book.type === 'notes' ? 'entries' : 'photographs'}</p>
         </div>
       `;
 
-      // Pair pages onto leaves
-      // Leaf 0: Front = Front Cover, Back = Intro Page
       leaves.push({
-        frontHtml: frontCoverHtml,
-        backHtml: `<div class="leaf-face leaf-back">${introHtml}</div>`
+        frontHtml: frontCover,
+        backHtml: `<div class="play-leaf-face play-leaf-back">${titleLeafBack}</div>`
       });
 
-      // Pair inner pages 2 per leaf
       for (let i = 0; i < pages.length; i += 2) {
-        const rightPage = pages[i];
-        const leftNextPage = pages[i + 1] || null;
         leaves.push({
-          frontHtml: `<div class="leaf-face leaf-front">${renderInnerPageHtml(rightPage, i + 1)}</div>`,
-          backHtml: `<div class="leaf-face leaf-back">${renderInnerPageHtml(leftNextPage, i + 2)}</div>`
+          frontHtml: `<div class="play-leaf-face play-leaf-front">${innerPage(pages[i], i + 1)}</div>`,
+          backHtml: `<div class="play-leaf-face play-leaf-back">${innerPage(pages[i + 1] || null, i + 2)}</div>`
         });
       }
 
-      // Final leaf: Front = blank/endnote, Back = Back cover
       leaves.push({
-        frontHtml: `<div class="leaf-face leaf-front">${renderInnerPageHtml(null, '')}</div>`,
-        backHtml: backCoverHtml
+        frontHtml: `<div class="play-leaf-face play-leaf-front">${innerPage(null, '')}</div>`,
+        backHtml: backCover
       });
-
       return leaves;
     }
 
-    function openAlbumBook(albumId) {
-      const album = state.albums.find(a => a.id === albumId);
-      if (!album) return;
+    function openAlbumBook(id) {
+      const a = state.albums.find(x => x.id === id);
+      if (!a) return;
       currentBook = {
         type: 'album',
-        id: album.id,
-        title: album.title,
-        subtitle: album.subtitle,
-        theme: album.theme,
-        coverImage: album.photos && album.photos.length ? album.photos[0].src : null,
-        pages: (album.photos || []).map(p => ({ kind: 'photo', ...p }))
+        id: a.id,
+        title: a.title,
+        subtitle: a.subtitle,
+        theme: a.theme,
+        coverImage: a.photos && a.photos.length ? a.photos[0].src : null,
+        pages: (a.photos || []).map(p => ({ kind: 'photo', ...p }))
       };
-      showBookModal();
+      showReader();
     }
 
     function openNotesBook() {
@@ -1446,21 +1276,15 @@
         type: 'notes',
         id: 'notes_diary',
         title: 'My Diary & Notes',
-        subtitle: 'Personal Thoughts & Study Summaries',
-        theme: 'sage',
+        subtitle: 'Personal Collection',
+        theme: 'emerald',
         coverImage: null,
-        pages: state.notes.map(n => ({
-          kind: 'note',
-          title: n.title,
-          body: n.body,
-          tag: n.tag,
-          date: n.createdAt
-        }))
+        pages: state.notes.map(n => ({ kind: 'note', title: n.title, body: n.body, tag: n.tag, date: n.createdAt }))
       };
-      showBookModal();
+      showReader();
     }
 
-    function showBookModal() {
+    function showReader() {
       stopAutoPlay();
       const modal = document.getElementById('bookModal');
       modal.classList.remove('hidden');
@@ -1468,650 +1292,409 @@
       document.getElementById('bookHeaderTitle').textContent = currentBook.title;
       document.getElementById('addPhotoToBookBtn').style.display = currentBook.type === 'album' ? '' : 'none';
 
-      const wrapper = document.getElementById('bookWrapper');
-      const leaves = buildBookLeaves(currentBook);
+      const leaves = buildLeaves(currentBook);
       totalLeaves = leaves.length;
       currentLeafIndex = 0;
 
-      wrapper.innerHTML = leaves.map((leaf, idx) => `
-        <div class="leaf" data-leaf-index="${idx}" style="z-index: ${totalLeaves - idx};">
-          ${leaf.frontHtml}
-          ${leaf.backHtml}
+      const layer = document.getElementById('bookLeavesLayer');
+      layer.innerHTML = leaves.map((l, i) => `
+        <div class="play-leaf" data-leaf-index="${i}" style="z-index:${totalLeaves - i};">
+          ${l.frontHtml}
+          ${l.backHtml}
         </div>
       `).join('');
 
-      // Attach click-to-flip on leaves
-      wrapper.querySelectorAll('.leaf').forEach(leafEl => {
-        leafEl.addEventListener('click', (e) => {
+      layer.querySelectorAll('.play-leaf').forEach(el => {
+        el.addEventListener('click', (e) => {
           if (e.target.closest('.zoom-photo-trigger')) {
-            const trig = e.target.closest('.zoom-photo-trigger');
-            openLightbox(trig.dataset.src, trig.dataset.caption, trig.dataset.date);
+            const z = e.target.closest('.zoom-photo-trigger');
+            openLightbox(z.dataset.src, z.dataset.caption, z.dataset.date);
             return;
           }
-          const idx = Number(leafEl.dataset.leafIndex);
-          if (idx === currentLeafIndex) {
-            flipNext();
-          } else if (idx === currentLeafIndex - 1) {
-            flipPrev();
-          }
+          const idx = Number(el.dataset.leafIndex);
+          if (idx === currentLeafIndex) flipNext();
+          else if (idx === currentLeafIndex - 1) flipPrev();
         });
       });
 
       const slider = document.getElementById('pageSlider');
       slider.max = String(totalLeaves);
       slider.value = '0';
-
-      updateBookTransform();
+      updateReader();
       if (window.lucide) lucide.createIcons();
     }
 
-    function updateBookTransform() {
+    function updateReader() {
       const wrapper = document.getElementById('bookWrapper');
       wrapper.classList.remove('state-closed-front', 'state-closed-back');
-      if (currentLeafIndex === 0) {
-        wrapper.classList.add('state-closed-front');
-      } else if (currentLeafIndex >= totalLeaves) {
-        wrapper.classList.add('state-closed-back');
-      }
+      if (currentLeafIndex === 0) wrapper.classList.add('state-closed-front');
+      else if (currentLeafIndex >= totalLeaves) wrapper.classList.add('state-closed-back');
 
-      wrapper.querySelectorAll('.leaf').forEach(leafEl => {
-        const idx = Number(leafEl.dataset.leafIndex);
+      document.querySelectorAll('#bookLeavesLayer .play-leaf').forEach(el => {
+        const idx = Number(el.dataset.leafIndex);
         if (idx < currentLeafIndex) {
-          leafEl.classList.add('flipped');
-          leafEl.style.zIndex = String(idx + 1);
+          el.classList.add('flipped');
+          el.style.zIndex = String(idx + 1);
         } else {
-          leafEl.classList.remove('flipped');
-          leafEl.style.zIndex = String(totalLeaves - idx);
+          el.classList.remove('flipped');
+          el.style.zIndex = String(totalLeaves - idx);
         }
       });
 
-      const counter = document.getElementById('pageCounter');
-      if (currentLeafIndex === 0) {
-        counter.textContent = 'Front Cover';
-      } else if (currentLeafIndex >= totalLeaves) {
-        counter.textContent = 'Back Cover';
-      } else {
-        counter.textContent = `Spread ${currentLeafIndex} / ${totalLeaves - 1}`;
-      }
-
+      const pct = totalLeaves ? Math.round((currentLeafIndex / totalLeaves) * 100) : 0;
+      document.getElementById('pagePctRight').textContent = pct + '%';
       document.getElementById('pageSlider').value = String(currentLeafIndex);
-      document.getElementById('prevPageBtn').disabled = currentLeafIndex === 0;
-      document.getElementById('firstPageBtn').disabled = currentLeafIndex === 0;
-      document.getElementById('nextPageBtn').disabled = currentLeafIndex >= totalLeaves;
-      document.getElementById('lastPageBtn').disabled = currentLeafIndex >= totalLeaves;
+      document.getElementById('pageLabelLeft').textContent =
+        currentLeafIndex === 0 ? 'Cover' :
+        currentLeafIndex >= totalLeaves ? 'Back Cover' :
+        `Spread ${currentLeafIndex} of ${totalLeaves - 1}`;
+
+      const atStart = currentLeafIndex === 0;
+      const atEnd = currentLeafIndex >= totalLeaves;
+      document.getElementById('prevPageBtn').disabled = atStart;
+      document.getElementById('sidePrevBtn').disabled = atStart;
+      document.getElementById('nextPageBtn').disabled = atEnd;
+      document.getElementById('sideNextBtn').disabled = atEnd;
     }
 
     function flipNext() {
-      if (currentLeafIndex < totalLeaves) {
-        currentLeafIndex++;
-        playPaperFlipSound();
-        updateBookTransform();
-      } else {
-        stopAutoPlay();
-      }
+      if (currentLeafIndex < totalLeaves) { currentLeafIndex++; playPaperFlipSound(); updateReader(); }
+      else stopAutoPlay();
     }
-
     function flipPrev() {
-      if (currentLeafIndex > 0) {
-        currentLeafIndex--;
-        playPaperFlipSound();
-        updateBookTransform();
-      }
+      if (currentLeafIndex > 0) { currentLeafIndex--; playPaperFlipSound(); updateReader(); }
     }
-
-    function closeBookModal() {
+    function closeReader() {
       stopAutoPlay();
-      const modal = document.getElementById('bookModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      exitFullscreenSafe();
+      const m = document.getElementById('bookModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
       currentBook = null;
     }
 
+    function toggleFullscreen() {
+      const el = document.getElementById('bookModal');
+      try {
+        if (!document.fullscreenElement) {
+          if (el.requestFullscreen) el.requestFullscreen();
+          else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+        } else {
+          exitFullscreenSafe();
+        }
+      } catch {
+        showToast('Press F11 for full screen on desktop');
+      }
+    }
+    function exitFullscreenSafe() {
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+      } catch {}
+    }
+
     function toggleAutoPlay() {
-      if (autoPlayTimer) {
-        stopAutoPlay();
-      } else {
-        if (currentLeafIndex >= totalLeaves) currentLeafIndex = 0;
-        updateBookTransform();
-        autoPlayTimer = setInterval(() => {
-          if (currentLeafIndex < totalLeaves) {
-            flipNext();
-          } else {
-            stopAutoPlay();
-          }
-        }, 2800);
-        const btn = document.getElementById('autoPlayBtn');
-        btn.innerHTML = `<i data-lucide="pause" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">Pause</span>`;
-        if (window.lucide) lucide.createIcons();
-      }
-    }
-
-    function stopAutoPlay() {
-      if (autoPlayTimer) {
-        clearInterval(autoPlayTimer);
-        autoPlayTimer = null;
-      }
       const btn = document.getElementById('autoPlayBtn');
-      if (btn) {
-        btn.innerHTML = `<i data-lucide="play" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">Play</span>`;
-        if (window.lucide) lucide.createIcons();
-      }
+      if (autoPlayTimer) { stopAutoPlay(); return; }
+      if (currentLeafIndex >= totalLeaves) { currentLeafIndex = 0; updateReader(); }
+      autoPlayTimer = setInterval(() => {
+        if (currentLeafIndex < totalLeaves) flipNext();
+        else stopAutoPlay();
+      }, 2800);
+      btn.innerHTML = `<i data-lucide="pause" class="w-4 h-4"></i>`;
+      if (window.lucide) lucide.createIcons();
+    }
+    function stopAutoPlay() {
+      if (autoPlayTimer) { clearInterval(autoPlayTimer); autoPlayTimer = null; }
+      const btn = document.getElementById('autoPlayBtn');
+      if (btn) { btn.innerHTML = `<i data-lucide="play" class="w-4 h-4"></i>`; if (window.lucide) lucide.createIcons(); }
     }
 
-    // ====================================================
-    // LIGHTBOX & DOCUMENT PREVIEW
-    // ====================================================
+    // Lightbox & Doc Preview
     function openLightbox(src, caption, date) {
-      const m = document.getElementById('lightboxModal');
       document.getElementById('lightboxImg').src = src;
       document.getElementById('lightboxCaption').textContent = caption || '';
       document.getElementById('lightboxDate').textContent = date || '';
-      m.classList.remove('hidden');
-      m.classList.add('flex');
+      const m = document.getElementById('lightboxModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
     }
 
     function openDocPreview(docId) {
       const doc = state.documents.find(d => d.id === docId);
       if (!doc) return;
       document.getElementById('docPreviewTitle').textContent = doc.title;
-      document.getElementById('docPreviewMeta').textContent = `${doc.tag || 'File'} • ${formatBytes(doc.size)} • Added ${doc.createdAt || ''}`;
+      document.getElementById('docPreviewMeta').textContent = `${doc.tag || 'File'} • ${formatBytes(doc.size)} • ${doc.createdAt || ''}`;
       const body = document.getElementById('docPreviewBody');
-
       if (doc.mimeType && doc.mimeType.startsWith('image/')) {
-        body.innerHTML = `<img src="${doc.dataUrl}" alt="${escapeHtml(doc.title)}" class="max-w-full mx-auto rounded-lg shadow" />`;
+        body.innerHTML = `<img src="${doc.dataUrl}" class="max-w-full mx-auto rounded-lg shadow" />`;
       } else if (doc.mimeType === 'application/pdf') {
-        body.innerHTML = `<iframe src="${doc.dataUrl}" class="w-full h-[65vh] rounded-lg border border-[#e6dfd3] bg-white"></iframe>`;
-      } else if (doc.mimeType && (doc.mimeType.startsWith('text/') || doc.fileName.endsWith('.md') || doc.fileName.endsWith('.csv') || doc.fileName.endsWith('.json'))) {
-        let textContent = '';
-        try {
-          if (doc.dataUrl.includes(';base64,')) {
-            textContent = atob(doc.dataUrl.split(',')[1]);
-          } else {
-            textContent = decodeURIComponent(doc.dataUrl.split(',')[1] || '');
-          }
-        } catch {
-          textContent = 'Preview not available — click Download to open.';
-        }
-        body.innerHTML = `<pre class="whitespace-pre-wrap text-xs sm:text-sm font-mono text-[#2d241d] bg-white p-4 rounded-xl border border-[#e6dfd3] leading-relaxed">${escapeHtml(textContent)}</pre>`;
+        body.innerHTML = `<iframe src="${doc.dataUrl}" class="w-full h-[68vh] rounded-lg border bg-white"></iframe>`;
+      } else if (doc.mimeType && (doc.mimeType.startsWith('text/') || /\.(md|csv|json)$/i.test(doc.fileName))) {
+        let txt = '';
+        try { txt = doc.dataUrl.includes(';base64,') ? atob(doc.dataUrl.split(',')[1]) : decodeURIComponent(doc.dataUrl.split(',')[1] || ''); } catch { txt = 'Download to view file.'; }
+        body.innerHTML = `<pre class="whitespace-pre-wrap text-xs sm:text-sm font-mono bg-white p-5 rounded-xl border border-[#e8eaed] leading-relaxed">${escapeHtml(txt)}</pre>`;
       } else {
-        body.innerHTML = `
-          <div class="text-center py-12 text-[#6c6258]">
-            <i data-lucide="file" class="w-12 h-12 mx-auto mb-3 opacity-50"></i>
-            <p class="text-sm font-medium">Inline preview isn't available for this file type.</p>
-            <p class="text-xs mt-1">Click <strong>Download</strong> above to open it on your computer.</p>
-          </div>
-        `;
+        body.innerHTML = `<div class="text-center py-12 text-[#5f6368] text-sm">Click <strong>Download</strong> to open this file on your computer.</div>`;
       }
-
       document.getElementById('docDownloadBtn').onclick = () => {
-        const a = document.createElement('a');
-        a.href = doc.dataUrl;
-        a.download = doc.fileName || doc.title;
-        a.click();
+        const a = document.createElement('a'); a.href = doc.dataUrl; a.download = doc.fileName || doc.title; a.click();
       };
-
       const m = document.getElementById('docPreviewModal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-      if (window.lucide) lucide.createIcons();
+      m.classList.remove('hidden'); m.classList.add('flex');
     }
 
-    // ====================================================
-    // ADD MODAL & FORMS
-    // ====================================================
-    function openAddModal(defaultTab = 'album') {
+    // Add Modal
+    function openAddModal(tab = 'album') {
       const m = document.getElementById('addModal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-      populateAlbumSelect();
-      switchAddTab(defaultTab);
+      m.classList.remove('hidden'); m.classList.add('flex');
+      const sel = document.getElementById('targetAlbumSelect');
+      sel.innerHTML = `<option value="__NEW__">✨ Create a NEW separate album</option>` +
+        state.albums.map(a => `<option value="${a.id}">${escapeHtml(a.title)} (${a.photos.length} photos)</option>`).join('');
+      switchAddTab(tab);
     }
-
     function closeAddModal() {
       const m = document.getElementById('addModal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
+      m.classList.add('hidden'); m.classList.remove('flex');
     }
-
-    function populateAlbumSelect() {
-      const sel = document.getElementById('targetAlbumSelect');
-      if (state.albums.length === 0) {
-        sel.innerHTML = `<option value="">No albums yet — create one first</option>`;
-        return;
-      }
-      sel.innerHTML = state.albums.map(a => `<option value="${a.id}">${escapeHtml(a.title)} (${a.photos.length} photos)</option>`).join('');
-    }
-
-    function switchAddTab(tabName) {
+    function switchAddTab(t) {
       document.querySelectorAll('.add-tab-btn').forEach(b => {
-        const isCurrent = b.dataset.addTab === tabName;
-        b.classList.toggle('border-[#4a2515]', isCurrent);
-        b.classList.toggle('text-[#4a2515]', isCurrent);
-        b.classList.toggle('font-semibold', isCurrent);
-        b.classList.toggle('border-transparent', !isCurrent);
-        b.classList.toggle('text-[#6c6258]', !isCurrent);
-        b.classList.toggle('font-medium', !isCurrent);
+        const cur = b.dataset.addTab === t;
+        b.classList.toggle('border-[#1a73e8]', cur);
+        b.classList.toggle('text-[#1a73e8]', cur);
+        b.classList.toggle('font-semibold', cur);
+        b.classList.toggle('border-transparent', !cur);
+        b.classList.toggle('text-[#5f6368]', !cur);
       });
-      const map = {
-        album: 'formAddAlbum',
-        photos: 'formAddPhotos',
-        doc: 'formAddDoc',
-        link: 'formAddLink',
-        note: 'formAddNote'
-      };
+      const map = { album:'formAddAlbum', photos:'formAddPhotos', doc:'formAddDoc', link:'formAddLink', note:'formAddNote' };
       document.querySelectorAll('.add-form').forEach(f => f.classList.add('hidden'));
-      const target = document.getElementById(map[tabName] || 'formAddAlbum');
-      if (target) target.classList.remove('hidden');
+      document.getElementById(map[t] || 'formAddAlbum').classList.remove('hidden');
     }
 
-    async function handleBulkFilesDrop(files) {
-      if (!files || !files.length) return;
-      let photoCount = 0;
-      let docCount = 0;
-      for (const file of files) {
-        const dataUrl = await readFileAsDataUrl(file);
-        if (file.type.startsWith('image/')) {
-          if (state.albums.length === 0) {
-            state.albums.unshift({
-              id: uid('alb'),
-              title: 'My Photos',
-              subtitle: 'Uploaded photos',
-              theme: 'leather',
-              createdAt: todayLabel(),
-              photos: []
-            });
+    async function handleBulkDrop(files) {
+      if (!files.length) return;
+      let p = 0, d = 0, newDropAlbum = null;
+      for (const f of files) {
+        const dataUrl = await readFileAsDataUrl(f);
+        if (f.type.startsWith('image/')) {
+          if (!newDropAlbum) {
+            const stamp = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+            newDropAlbum = { id: uid('alb'), title: `My Album (${todayLabel()})`, subtitle: `Uploaded at ${stamp}`, theme: 'ocean', createdAt: todayLabel(), photos: [] };
           }
-          state.albums[0].photos.push({
-            id: uid('p'),
-            src: dataUrl,
-            caption: file.name.replace(/\.[^.]+$/, ''),
-            date: todayLabel(),
-            note: ''
-          });
-          photoCount++;
+          newDropAlbum.photos.push({ id: uid('p'), src: dataUrl, caption: f.name.replace(/\.[^.]+$/, ''), date: todayLabel(), note: '' });
+          p++;
         } else {
-          state.documents.unshift({
-            id: uid('doc'),
-            title: file.name,
-            fileName: file.name,
-            mimeType: file.type || 'application/octet-stream',
-            size: file.size,
-            tag: 'Uploaded',
-            createdAt: todayLabel(),
-            dataUrl
-          });
-          docCount++;
+          state.documents.unshift({ id: uid('doc'), title: f.name, fileName: f.name, mimeType: f.type || 'application/octet-stream', size: f.size, tag: 'Uploaded', createdAt: todayLabel(), dataUrl });
+          d++;
         }
       }
-      saveState();
-      render();
-      if (photoCount && docCount) {
-        showToast(`Added ${photoCount} photo(s) & ${docCount} file(s)!`);
-      } else if (photoCount) {
-        showToast(`Added ${photoCount} photo(s) to "${state.albums[0].title}"!`);
-      } else if (docCount) {
-        showToast(`Saved ${docCount} document(s)!`);
+      if (newDropAlbum) {
+        state.albums.unshift(newDropAlbum);
+        lastCreatedAlbumId = newDropAlbum.id;
+        searchQuery = '';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('searchInputMobile').value = '';
+        activeTab = 'albums';
       }
+      saveState(); render();
+      showToast(p && d ? `Created new album (${p} photo(s)) & saved ${d} file(s)` : p ? `Created new album "${newDropAlbum.title}" with ${p} photo(s)!` : `Saved ${d} file(s)`);
     }
 
-    // ====================================================
-    // BACKUP / RESTORE
-    // ====================================================
-    function exportBackup() {
-      const json = JSON.stringify(state, null, 2);
-      const blob = new Blob([json], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `MemoBook_Backup_${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast('Backup JSON downloaded!');
-    }
-
-    async function importBackup(file) {
-      if (!file) return;
-      try {
-        const text = await file.text();
-        const parsed = JSON.parse(text);
-        if (!parsed || !Array.isArray(parsed.albums)) {
-          showToast('Invalid backup file', 'error');
-          return;
-        }
-        state = {
-          albums: parsed.albums || [],
-          documents: parsed.documents || [],
-          links: parsed.links || [],
-          notes: parsed.notes || []
-        };
-        saveState();
-        render();
-        showToast('Backup restored successfully!');
-      } catch {
-        showToast('Could not read backup file', 'error');
-      }
-    }
-
-    // ====================================================
-    // INIT & EVENT WIRING
-    // ====================================================
+    // Init
     document.addEventListener('DOMContentLoaded', async () => {
       await loadState();
       render();
 
-      // Header buttons
-      document.getElementById('brandBtn').addEventListener('click', () => {
-        activeTab = 'all';
-        render();
-      });
+      document.getElementById('brandBtn').addEventListener('click', () => { activeTab = 'all'; render(); });
       document.getElementById('openAddModalBtn').addEventListener('click', () => openAddModal('album'));
       document.getElementById('closeAddModalBtn').addEventListener('click', closeAddModal);
       document.getElementById('quickAddPhotoBtn').addEventListener('click', () => document.getElementById('quickPhotoInput').click());
       document.getElementById('quickAddLinkBtn').addEventListener('click', () => openAddModal('link'));
+      document.getElementById('quickPhotoInput').addEventListener('change', async (e) => { await handleBulkDrop(Array.from(e.target.files || [])); e.target.value = ''; });
 
-      document.getElementById('quickPhotoInput').addEventListener('change', async (e) => {
-        await handleBulkFilesDrop(Array.from(e.target.files || []));
-        e.target.value = '';
+      // Backup / Restore
+      document.getElementById('exportBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = `MemoBook_Backup_${new Date().toISOString().slice(0,10)}.json`; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Backup downloaded');
       });
-
-      // Backup & restore
-      document.getElementById('exportBtn').addEventListener('click', exportBackup);
       document.getElementById('importBtn').addEventListener('click', () => document.getElementById('importInput').click());
       document.getElementById('importInput').addEventListener('change', async (e) => {
-        await importBackup(e.target.files[0]);
+        const f = e.target.files[0]; if (!f) return;
+        try {
+          const parsed = JSON.parse(await f.text());
+          if (!Array.isArray(parsed.albums)) return showToast('Invalid backup file', 'error');
+          state = parsed; saveState(); render(); showToast('Backup restored!');
+        } catch { showToast('Could not read file', 'error'); }
         e.target.value = '';
       });
 
-      // Search
-      const handleSearch = (e) => {
+      const onSearch = (e) => {
         searchQuery = e.target.value.trim();
         document.getElementById('searchInput').value = e.target.value;
         document.getElementById('searchInputMobile').value = e.target.value;
         render();
       };
-      document.getElementById('searchInput').addEventListener('input', handleSearch);
-      document.getElementById('searchInputMobile').addEventListener('input', handleSearch);
+      document.getElementById('searchInput').addEventListener('input', onSearch);
+      document.getElementById('searchInputMobile').addEventListener('input', onSearch);
 
-      // Add modal tabs
-      document.querySelectorAll('.add-tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => switchAddTab(btn.dataset.addTab));
-      });
+      document.querySelectorAll('.add-tab-btn').forEach(b => b.addEventListener('click', () => switchAddTab(b.dataset.addTab)));
+      document.querySelectorAll('.theme-pick').forEach(b => b.addEventListener('click', () => {
+        selectedCoverTheme = b.dataset.theme;
+        document.querySelectorAll('.theme-pick').forEach(x => x.classList.remove('ring-2','ring-[#1a73e8]','ring-offset-2'));
+        b.classList.add('ring-2','ring-[#1a73e8]','ring-offset-2');
+      }));
 
-      // Theme picker
-      document.querySelectorAll('.theme-pick').forEach(btn => {
-        btn.addEventListener('click', () => {
-          selectedCoverTheme = btn.dataset.theme;
-          document.querySelectorAll('.theme-pick').forEach(b => b.classList.remove('ring-2', 'ring-[#c89b3c]', 'ring-offset-2'));
-          btn.classList.add('ring-2', 'ring-[#c89b3c]', 'ring-offset-2');
-        });
-      });
-
-      // Form: Create Album
+      // Forms
       document.getElementById('formAddAlbum').addEventListener('submit', async (e) => {
         e.preventDefault();
         const title = document.getElementById('albumTitleInput').value.trim();
         const subtitle = document.getElementById('albumSubtitleInput').value.trim();
         const files = Array.from(document.getElementById('albumPhotosInput').files || []);
         const photos = [];
-        for (const f of files) {
-          photos.push({
-            id: uid('p'),
-            src: await readFileAsDataUrl(f),
-            caption: f.name.replace(/\.[^.]+$/, ''),
-            date: todayLabel(),
-            note: ''
-          });
-        }
-        const newAlbum = {
-          id: uid('alb'),
-          title,
-          subtitle,
-          theme: selectedCoverTheme,
-          createdAt: todayLabel(),
-          photos
-        };
+        for (const f of files) photos.push({ id: uid('p'), src: await readFileAsDataUrl(f), caption: f.name.replace(/\.[^.]+$/, ''), date: todayLabel(), note: '' });
+        const newAlbum = { id: uid('alb'), title, subtitle, theme: selectedCoverTheme, createdAt: todayLabel(), photos };
         state.albums.unshift(newAlbum);
-        saveState();
-        e.target.reset();
-        closeAddModal();
-        render();
-        showToast(`Created album "${title}"!`);
+        lastCreatedAlbumId = newAlbum.id;
+        searchQuery = '';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('searchInputMobile').value = '';
+        activeTab = 'albums';
+        saveState(); e.target.reset(); closeAddModal(); render();
+        showToast(`New album "${title}" created separately!`);
       });
 
-      // Form: Add Photos
       document.getElementById('formAddPhotos').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const albId = document.getElementById('targetAlbumSelect').value;
-        const album = state.albums.find(a => a.id === albId);
-        if (!album) {
-          showToast('Please create an album first', 'error');
-          return;
-        }
+        const chosenId = document.getElementById('targetAlbumSelect').value;
+        const cap = document.getElementById('photoCaptionInput').value.trim();
         const files = Array.from(document.getElementById('multiPhotoInput').files || []);
-        const customCaption = document.getElementById('photoCaptionInput').value.trim();
-        for (const f of files) {
-          album.photos.push({
-            id: uid('p'),
-            src: await readFileAsDataUrl(f),
-            caption: customCaption || f.name.replace(/\.[^.]+$/, ''),
-            date: todayLabel(),
-            note: ''
-          });
+        let alb = chosenId === '__NEW__' ? null : state.albums.find(a => a.id === chosenId);
+        if (!alb) {
+          alb = { id: uid('alb'), title: cap || `New Album (${todayLabel()})`, subtitle: `${files.length} photo(s)`, theme: selectedCoverTheme, createdAt: todayLabel(), photos: [] };
+          state.albums.unshift(alb);
         }
-        saveState();
-        e.target.reset();
-        closeAddModal();
-        render();
-        showToast(`Added ${files.length} photo(s) to "${album.title}"!`);
+        for (const f of files) alb.photos.push({ id: uid('p'), src: await readFileAsDataUrl(f), caption: cap || f.name.replace(/\.[^.]+$/, ''), date: todayLabel(), note: '' });
+        lastCreatedAlbumId = alb.id;
+        searchQuery = '';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('searchInputMobile').value = '';
+        activeTab = 'albums';
+        saveState(); e.target.reset(); closeAddModal(); render();
+        showToast(chosenId === '__NEW__' ? `Created new album "${alb.title}" with ${files.length} photo(s)!` : `Added ${files.length} photo(s) to "${alb.title}"`);
       });
 
-      // Form: Add Document
       document.getElementById('formAddDoc').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const file = document.getElementById('docFileInput').files[0];
-        if (!file) return;
-        const title = document.getElementById('docTitleInput').value.trim() || file.name;
-        const tag = document.getElementById('docTagInput').value.trim() || 'Document';
-        const dataUrl = await readFileAsDataUrl(file);
-        state.documents.unshift({
-          id: uid('doc'),
-          title,
-          fileName: file.name,
-          mimeType: file.type || 'application/octet-stream',
-          size: file.size,
-          tag,
-          createdAt: todayLabel(),
-          dataUrl
-        });
-        saveState();
-        e.target.reset();
-        closeAddModal();
-        render();
-        showToast(`Saved "${title}"!`);
+        const f = document.getElementById('docFileInput').files[0]; if (!f) return;
+        const dataUrl = await readFileAsDataUrl(f);
+        state.documents.unshift({ id: uid('doc'), title: document.getElementById('docTitleInput').value.trim() || f.name, fileName: f.name, mimeType: f.type || 'application/octet-stream', size: f.size, tag: document.getElementById('docTagInput').value.trim() || 'File', createdAt: todayLabel(), dataUrl });
+        saveState(); e.target.reset(); closeAddModal(); render(); showToast('Document saved');
       });
 
-      // Form: Add Link
       document.getElementById('formAddLink').addEventListener('submit', (e) => {
         e.preventDefault();
-        const url = normalizeUrl(document.getElementById('linkUrlInput').value);
-        const title = document.getElementById('linkTitleInput').value.trim();
-        const tag = document.getElementById('linkTagInput').value.trim() || 'Link';
-        const desc = document.getElementById('linkDescInput').value.trim();
-        state.links.unshift({
-          id: uid('lnk'),
-          title,
-          url,
-          tag,
-          desc,
-          createdAt: todayLabel()
-        });
-        saveState();
-        e.target.reset();
-        closeAddModal();
-        render();
-        showToast(`Saved link "${title}"!`);
+        state.links.unshift({ id: uid('lnk'), url: normalizeUrl(document.getElementById('linkUrlInput').value), title: document.getElementById('linkTitleInput').value.trim(), tag: document.getElementById('linkTagInput').value.trim() || 'Link', desc: document.getElementById('linkDescInput').value.trim(), createdAt: todayLabel() });
+        saveState(); e.target.reset(); closeAddModal(); render(); showToast('Link saved');
       });
 
-      // Form: Add Note
       document.getElementById('formAddNote').addEventListener('submit', (e) => {
         e.preventDefault();
-        const title = document.getElementById('noteTitleInput').value.trim();
-        const tag = document.getElementById('noteTagInput').value.trim() || 'Diary';
-        const body = document.getElementById('noteBodyInput').value.trim();
-        state.notes.unshift({
-          id: uid('note'),
-          title,
-          tag,
-          body,
-          createdAt: todayLabel()
-        });
-        saveState();
-        e.target.reset();
-        closeAddModal();
-        render();
-        showToast(`Saved note "${title}"!`);
+        state.notes.unshift({ id: uid('note'), title: document.getElementById('noteTitleInput').value.trim(), tag: document.getElementById('noteTagInput').value.trim() || 'Diary', body: document.getElementById('noteBodyInput').value.trim(), createdAt: todayLabel() });
+        saveState(); e.target.reset(); closeAddModal(); render(); showToast('Note saved');
       });
 
-      // Book reader controls
-      document.getElementById('closeBookBtn').addEventListener('click', closeBookModal);
+      // Reader Controls
+      document.getElementById('closeBookBtn').addEventListener('click', closeReader);
       document.getElementById('nextPageBtn').addEventListener('click', flipNext);
       document.getElementById('prevPageBtn').addEventListener('click', flipPrev);
-      document.getElementById('firstPageBtn').addEventListener('click', () => {
-        currentLeafIndex = 0;
-        playPaperFlipSound();
-        updateBookTransform();
-      });
-      document.getElementById('lastPageBtn').addEventListener('click', () => {
-        currentLeafIndex = totalLeaves;
-        playPaperFlipSound();
-        updateBookTransform();
-      });
-      document.getElementById('pageSlider').addEventListener('input', (e) => {
-        currentLeafIndex = Number(e.target.value);
-        updateBookTransform();
-      });
+      document.getElementById('sideNextBtn').addEventListener('click', flipNext);
+      document.getElementById('sidePrevBtn').addEventListener('click', flipPrev);
+      document.getElementById('pageSlider').addEventListener('input', (e) => { currentLeafIndex = Number(e.target.value); updateReader(); });
       document.getElementById('autoPlayBtn').addEventListener('click', toggleAutoPlay);
+      document.getElementById('fullscreenBtn').addEventListener('click', toggleFullscreen);
       document.getElementById('soundToggleBtn').addEventListener('click', () => {
         soundEnabled = !soundEnabled;
-        const btn = document.getElementById('soundToggleBtn');
-        btn.innerHTML = `<i data-lucide="${soundEnabled ? 'volume-2' : 'volume-x'}" class="w-3.5 h-3.5"></i>`;
+        document.getElementById('soundToggleBtn').innerHTML = `<i data-lucide="${soundEnabled ? 'volume-2' : 'volume-x'}" class="w-4 h-4"></i>`;
         if (window.lucide) lucide.createIcons();
-        showToast(soundEnabled ? 'Page-turn sound ON' : 'Page-turn sound muted');
       });
+
+      // Reading Environment Theme Switcher (White / Sepia / Night)
+      document.querySelectorAll('.env-btn').forEach(b => b.addEventListener('click', () => {
+        const env = b.dataset.env;
+        const m = document.getElementById('bookModal');
+        m.classList.remove('reader-env-light', 'reader-env-sepia', 'reader-env-dark');
+        m.classList.add('reader-env-' + env);
+        document.querySelectorAll('.env-btn').forEach(x => x.classList.remove('ring-2','ring-[#1a73e8]'));
+        b.classList.add('ring-2','ring-[#1a73e8]');
+      }));
 
       // Add photo directly inside open book
-      document.getElementById('addPhotoToBookBtn').addEventListener('click', () => {
-        document.getElementById('bookAddPhotoInput').click();
-      });
+      document.getElementById('addPhotoToBookBtn').addEventListener('click', () => document.getElementById('bookAddPhotoInput').click());
       document.getElementById('bookAddPhotoInput').addEventListener('change', async (e) => {
         if (!currentBook || currentBook.type !== 'album') return;
-        const album = state.albums.find(a => a.id === currentBook.id);
-        if (!album) return;
+        const alb = state.albums.find(a => a.id === currentBook.id); if (!alb) return;
         const files = Array.from(e.target.files || []);
-        for (const f of files) {
-          album.photos.push({
-            id: uid('p'),
-            src: await readFileAsDataUrl(f),
-            caption: f.name.replace(/\.[^.]+$/, ''),
-            date: todayLabel(),
-            note: ''
-          });
-        }
-        saveState();
-        render();
-        openAlbumBook(album.id);
-        e.target.value = '';
-        showToast(`Added ${files.length} photo(s) to this book!`);
+        for (const f of files) alb.photos.push({ id: uid('p'), src: await readFileAsDataUrl(f), caption: f.name.replace(/\.[^.]+$/, ''), date: todayLabel(), note: '' });
+        saveState(); render(); openAlbumBook(alb.id); e.target.value = '';
+        showToast(`Added ${files.length} photo(s)`);
       });
 
-      // Lightbox & Doc preview close
-      document.getElementById('closeLightboxBtn').addEventListener('click', () => {
-        const m = document.getElementById('lightboxModal');
-        m.classList.add('hidden');
-        m.classList.remove('flex');
-      });
-      document.getElementById('lightboxModal').addEventListener('click', (e) => {
-        if (e.target.id === 'lightboxModal') {
-          e.target.classList.add('hidden');
-          e.target.classList.remove('flex');
-        }
-      });
-      document.getElementById('closeDocPreviewBtn').addEventListener('click', () => {
-        const m = document.getElementById('docPreviewModal');
-        m.classList.add('hidden');
-        m.classList.remove('flex');
+      // Lightbox & Doc Preview close
+      document.getElementById('closeLightboxBtn').addEventListener('click', () => { const m = document.getElementById('lightboxModal'); m.classList.add('hidden'); m.classList.remove('flex'); });
+      document.getElementById('lightboxModal').addEventListener('click', (e) => { if (e.target.id === 'lightboxModal') { e.target.classList.add('hidden'); e.target.classList.remove('flex'); } });
+      document.getElementById('closeDocPreviewBtn').addEventListener('click', () => { const m = document.getElementById('docPreviewModal'); m.classList.add('hidden'); m.classList.remove('flex'); });
+
+      // Fullscreen change label sync
+      document.addEventListener('fullscreenchange', () => {
+        const fs = Boolean(document.fullscreenElement);
+        document.getElementById('fullscreenBtn').innerHTML = `<i data-lucide="${fs ? 'minimize-2' : 'maximize-2'}" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">${fs ? 'Exit Full' : 'Full Screen'}</span>`;
+        if (window.lucide) lucide.createIcons();
       });
 
-      // Keyboard navigation inside book reader
+      // Keyboard shortcuts
       document.addEventListener('keydown', (e) => {
-        const bookOpen = !document.getElementById('bookModal').classList.contains('hidden');
-        const lightOpen = !document.getElementById('lightboxModal').classList.contains('hidden');
-        if (lightOpen && e.key === 'Escape') {
-          document.getElementById('closeLightboxBtn').click();
-          return;
+        if (!document.getElementById('lightboxModal').classList.contains('hidden') && e.key === 'Escape') {
+          document.getElementById('closeLightboxBtn').click(); return;
         }
-        if (!bookOpen) return;
+        if (document.getElementById('bookModal').classList.contains('hidden')) return;
         if (e.key === 'ArrowRight') flipNext();
         if (e.key === 'ArrowLeft') flipPrev();
-        if (e.key === 'Escape') closeBookModal();
+        if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+        if (e.key === 'Escape') closeReader();
       });
 
-      // Drag and drop onto window
-      let dragCounter = 0;
-      const appEl = document.getElementById('app');
-      window.addEventListener('dragenter', (e) => {
-        e.preventDefault();
-        dragCounter++;
-        appEl.classList.add('drop-active');
-      });
+      // Drag & drop
+      let dc = 0; const appEl = document.getElementById('app');
+      window.addEventListener('dragenter', (e) => { e.preventDefault(); dc++; appEl.classList.add('drop-active'); });
       window.addEventListener('dragover', (e) => e.preventDefault());
-      window.addEventListener('dragleave', () => {
-        dragCounter = Math.max(0, dragCounter - 1);
-        if (dragCounter === 0) appEl.classList.remove('drop-active');
-      });
+      window.addEventListener('dragleave', () => { dc = Math.max(0, dc - 1); if (!dc) appEl.classList.remove('drop-active'); });
       window.addEventListener('drop', async (e) => {
-        e.preventDefault();
-        dragCounter = 0;
-        appEl.classList.remove('drop-active');
-        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-          await handleBulkFilesDrop(Array.from(e.dataTransfer.files));
-        }
+        e.preventDefault(); dc = 0; appEl.classList.remove('drop-active');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) await handleBulkDrop(Array.from(e.dataTransfer.files));
       });
     });
-  </script>
-  <script>
-    // PWA Service Worker + Desktop Install Prompt
+
+    // PWA Install Support
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
     }
-    let deferredInstallPrompt = null;
+    let deferredPrompt = null;
     const installBtn = document.getElementById('installAppBtn');
     window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      if (installBtn) {
-        installBtn.classList.remove('hidden');
-        installBtn.classList.add('inline-flex');
-      }
+      e.preventDefault(); deferredPrompt = e;
+      if (installBtn) { installBtn.classList.remove('hidden'); installBtn.classList.add('inline-flex'); }
     });
     if (installBtn) {
       installBtn.addEventListener('click', async () => {
-        if (!deferredInstallPrompt) return;
-        deferredInstallPrompt.prompt();
-        await deferredInstallPrompt.userChoice;
-        deferredInstallPrompt = null;
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
         installBtn.classList.add('hidden');
         installBtn.classList.remove('inline-flex');
       });
     }
-    window.addEventListener('appinstalled', () => {
-      if (installBtn) {
-        installBtn.classList.add('hidden');
-        installBtn.classList.remove('inline-flex');
-      }
-    });
   </script>
 </body>
 </html>

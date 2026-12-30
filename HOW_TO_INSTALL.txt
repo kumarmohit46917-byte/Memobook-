@@ -1,23 +1,6 @@
-MEMOBOOK — DESKTOP APP INSTALL GUIDE (GITHUB PAGES)
-=================================================
-
-1. Zip ko Extract (Unzip) karein. Is folder me aapko ye 5 files milengi:
-   - index.html
-   - manifest.json
-   - sw.js
-   - icon-192.png
-   - icon-512.png
-
-2. GitHub par ek naya Public Repository banayein (e.g., "memobook").
-   - "Add file" -> "Upload files" par click karke in sabhi 5 files ko ek sath upload karein aur "Commit changes" dabayein.
-
-3. Repository ke "Settings" -> "Pages" me jayein.
-   - Branch select karein: "main" aur folder "/ (root)" -> "Save" par click karein.
-   - 1 minute me aapko live link mil jayega: https://<aapka-username>.github.io/memobook/
-
-4. Us link ko Chrome ya Edge browser me kholein:
-   - Upar app me "Install App" (gold button) dikhega — us par click karein!
-   - Ya browser address bar ke right side me Install icon (Monitor with arrow) par click karein.
-   - "Install" dabayein.
-
-Bas ho gaya! Ab MemoBook ek real desktop app icon ki tarah aapke Desktop aur Start Menu me aa jayega aur bina browser address bar ke apni alag window me khulega (offline bhi kaam karega!).
+MEMOBOOK (GOOGLE PLAY BOOKS EDITION v3) — INSTALL GUIDE
+=======================================================
+1. Is zip ko Extract karein.
+2. GitHub ke public repository me sabhi 5 files replace/upload karein:
+   index.html, manifest.json, sw.js, icon-192.png, icon-512.png
+3. Note: Naya album banate hi wo alag "NEW" badge ke sath sabse aage dikhega — purane album me mix nahi hoga!

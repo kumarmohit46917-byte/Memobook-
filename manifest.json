@@ -1,12 +1,12 @@
 {
-  "name": "MemoBook \u2014 3D Album, File & Link Vault",
+  "name": "MemoBook \u2014 Play Books Style 3D Library",
   "short_name": "MemoBook",
-  "description": "Your personal desktop 3D flip-book photo album, document vault, links, and diary.",
+  "description": "Full-screen 3D flip-book photo album, document vault, links, and diary.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f6f2eb",
-  "theme_color": "#4a2515",
+  "background_color": "#f8f9fa",
+  "theme_color": "#1a73e8",
   "icons": [
     {
       "src": "./icon-192.png",
